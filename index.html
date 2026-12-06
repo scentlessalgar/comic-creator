@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comic Creator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chewy&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly, simple, made with an 11-year-old.
+   IDEA: a start screen with big choices; each choice opens its own page.
+   PICTURE: big option cards; the character page has purple and yellow waves.
+   COLOUR and TYPE: sea glass green, dark brown, white cards; Chewy titles.
+   LAYOUT: title on top, cards in a row, stacked on small screens. */
+:root{color-scheme:light;--bg:#d2f2e2;--card:#fff;--ink:#3d2b1f;--mute:#6b5444;--line:#3d2b1f;--accent:#ff9f1c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+body.waves{background:#fff6c9}
+body.waves::before{content:"";position:fixed;inset:-60%;z-index:-1;transform:rotate(-35deg);background-color:#fff6c9;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='48'%3E%3Cpath d='M0 12 Q30 0 60 12 T120 12' fill='none' stroke='%23e3d5f7' stroke-width='10'/%3E%3Cpath d='M0 36 Q30 24 60 36 T120 36' fill='none' stroke='%23e3d5f7' stroke-width='10'/%3E%3C/svg%3E")}
+main{width:min(960px,100%);margin:0 auto;padding:clamp(28px,6vw,72px) 20px}
+[hidden]{display:none!important}
+h1{font:400 clamp(44px,7vw,64px)/1.05 Chewy,"Comic Sans MS",cursive;letter-spacing:.02em;margin:0 0 8px}
+.intro{color:var(--mute);margin:0 0 36px}
+.head{display:inline-block;background:var(--card);border:3px solid var(--line);border-radius:16px;padding:14px 24px;margin-bottom:28px}
+.head h1{font-size:clamp(36px,5.5vw,52px)}
+.head .intro{margin:0}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;margin-bottom:20px;background:var(--card);color:var(--ink);
+ border:3px solid var(--line);border-radius:12px;font:600 16px system-ui,sans-serif;text-decoration:none}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.options.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.opt{display:flex;flex-direction:column;align-items:flex-start;gap:10px;text-align:left;padding:28px;min-height:220px;
+ background:var(--card);color:var(--ink);border:3px solid var(--line);border-radius:16px;font:inherit;cursor:pointer;transition:transform .15s}
+.opt:hover{transform:translateY(-3px)}
+.opt:focus-visible,.back:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+.opt svg{width:56px;height:56px}
+.opt b{font-size:24px;line-height:1.15}
+.opt span{color:var(--mute)}
+.note{min-height:28px;margin-top:20px;font-weight:600}
+.waves .note:not(:empty){display:inline-block;background:var(--card);border:3px solid var(--line);border-radius:12px;padding:8px 14px}
+.maker{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:20px;align-items:start}
+.card{background:var(--card);border:3px solid var(--line);border-radius:16px;padding:20px}
+.preview{position:sticky;top:16px;text-align:center}
+.preview svg{width:100%;max-height:62vh;display:block;margin:0 auto}
+.pname{font:400 34px/1.1 Chewy,"Comic Sans MS",cursive;margin-top:6px;overflow-wrap:anywhere}
+.pname.empty{color:#b8a99c}
+.ctrl h2{font:400 24px/1.1 Chewy,"Comic Sans MS",cursive;letter-spacing:.02em;margin:22px 0 10px}
+.ctrl h2:first-child{margin-top:0}
+.ctrl h2 small{font:500 14px system-ui,sans-serif;color:var(--mute);margin-left:6px}
+.ctrl input[type=text]{width:100%;min-height:48px;padding:0 14px;font:16px system-ui,sans-serif;color:var(--ink);border:3px solid var(--line);border-radius:12px}
+.ctrl input[type=text]:focus-visible{outline:4px solid #e3d5f7}
+.sw{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.dot{width:40px;height:40px;border-radius:50%;border:3px solid var(--line);cursor:pointer;padding:0}
+.dot[aria-pressed=true]{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--ink)}
+.any{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 12px 0 6px;border:3px solid var(--line);border-radius:22px;font-weight:600;font-size:15px;cursor:pointer}
+.any input{width:30px;height:30px;border:0;padding:0;background:none;cursor:pointer}
+.any.on{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;background:#fff;color:var(--ink);border:3px solid var(--line);border-radius:22px;font:600 15px system-ui,sans-serif;cursor:pointer}
+.chip i{width:16px;height:16px;border-radius:50%;border:2px solid var(--line);flex:none}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff}
+.chip[aria-pressed=true] i{border-color:#fff}
+.chip:focus-visible,.dot:focus-visible,.any:focus-within{outline:4px solid #b39ddb;outline-offset:2px}
+.ctrl h3{font:700 15px system-ui,sans-serif;margin:14px 0 8px;color:var(--mute)}
+.sw.small .dot{width:34px;height:34px}
+.sw.small .any{min-height:38px}
+.hint{margin:0 0 10px;padding:8px 12px;background:#f3ecff;border-radius:10px;font-size:15px}
+.extra{margin-top:14px;padding-top:12px;border-top:2px dashed #d8cfc6}
+@media(max-width:820px){.maker{grid-template-columns:1fr}.preview{position:static}.preview svg{max-height:46vh}}
+@media(prefers-reduced-motion:reduce){.opt{transition:none}.opt:hover{transform:none}}
+@media(max-width:760px){.options.three{grid-template-columns:1fr}}
+@media(max-width:600px){.options{grid-template-columns:1fr}.opt{min-height:0}}
+</style>
+</head>
+<body>
+<main id="home">
+ <a class="back" id="allp" href="https://scentlessalgar.github.io/" hidden>← All projects</a>
+ <h1>Comic Creator</h1>
+ <p class="intro">What do you want to make today?</p>
+ <div class="options">
+  <button class="opt" data-msg="Making a new story is coming soon.">
+   <svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="6" width="40" height="44" rx="4"/><path d="M8 24h40M28 24v26"/></svg>
+   <b>Create a new story</b>
+   <span>Start a brand new comic.</span>
+  </button>
+  <a class="opt" href="#characters" style="text-decoration:none">
+   <svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="28" cy="16" r="9"/><path d="M14 50c0-9 6-16 14-16s14 7 14 16"/><path d="M44 8v10M39 13h10"/></svg>
+   <b>Create characters for a story</b>
+   <span>Pick one of your stories and invent who's in it.</span>
+  </a>
+ </div>
+ <p class="note" role="status"></p>
+</main>
+
+<main id="characters" hidden>
+ <a class="back" href="#">← Back</a><br>
+ <div class="head">
+  <h1>Create a character</h1>
+  <p class="intro">What kind of character do you want to make?</p>
+ </div>
+ <div class="options three">
+  <button class="opt" data-msg="Mythical creatures are coming soon.">
+   <svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M28 4l8 30H20z"/><path d="M23 24l10-4M21 30l13-5"/><path d="M10 44l3 3-3 3-3-3zM46 40l3 3-3 3-3-3z"/><path d="M18 48h20"/></svg>
+   <b>Mythical creatures</b>
+   <span>Dragons, unicorns, monsters and more.</span>
+  </button>
+  <a class="opt" href="#human" style="text-decoration:none">
+   <svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="28" cy="16" r="9"/><path d="M14 50c0-9 6-16 14-16s14 7 14 16"/></svg>
+   <b>Humans</b>
+   <span>Heroes, villains, friends and family.</span>
+  </a>
+  <button class="opt" data-msg="Animals are coming soon.">
+   <svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="28" cy="38" rx="11" ry="9"/><circle cx="14" cy="24" r="5"/><circle cx="23" cy="15" r="5"/><circle cx="33" cy="15" r="5"/><circle cx="42" cy="24" r="5"/></svg>
+   <b>Animals</b>
+   <span>Cats, dogs, bears, birds and more.</span>
+  </button>
+ </div>
+ <p class="note" role="status"></p>
+</main>
+
+<main id="human" hidden>
+ <a class="back" href="#characters">← Back</a><br>
+ <div class="head">
+  <h1>Make a human</h1>
+  <p class="intro">Pick what they look like. Watch them change as you go.</p>
+ </div>
+ <div class="maker">
+  <div class="card preview">
+   <div id="hpic"></div>
+   <div class="pname empty" id="hname">Your character</div>
+  </div>
+  <div class="card ctrl">
+   <h2>Name</h2>
+   <input type="text" id="nameIn" maxlength="30" placeholder="Captain Sparkle" autocomplete="off">
+   <h2>Age</h2>
+   <div class="chips" id="ageCh"></div>
+   <h2>Skin tone <small>any colour you like</small></h2>
+   <div class="sw" id="skinSw"></div>
+   <h2>Hair style</h2>
+   <div class="chips" id="hairCh"></div>
+   <h2>Hair colour</h2>
+   <div class="sw" id="hairSw"></div>
+   <h2>Eye colour</h2>
+   <div class="sw" id="eyeSw"></div>
+   <h2>Tops</h2>
+   <div class="chips" id="topCh"></div>
+   <h3>Top colour</h3>
+   <div class="sw small" id="topSw"></div>
+   <h2>Bottoms</h2>
+   <p class="hint" id="dressNote" hidden>You're wearing a dress, so bottoms are hidden. Pick a different top to wear bottoms again.</p>
+   <div class="chips" id="botCh"></div>
+   <h3>Bottom colour</h3>
+   <div class="sw small" id="botSw"></div>
+   <h2>Accessories <small>pick as many as you like</small></h2>
+   <div class="chips" id="accCh"></div>
+   <div id="accExtra"></div>
+  </div>
+ </div>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+document.querySelectorAll('button.opt').forEach(b=>b.addEventListener('click',()=>{
+ b.closest('main').querySelector('.note').textContent=b.dataset.msg}));
+
+/* ---------- screens ---------- */
+const SCREENS=['home','characters','human'];
+function show(){
+ const h=location.hash.slice(1);
+ const cur=SCREENS.includes(h)?h:'home';
+ SCREENS.forEach(s=>$(s).hidden=s!==cur);
+ document.body.classList.toggle('waves',cur!=='home');
+ document.querySelectorAll('.note').forEach(n=>n.textContent='');
+ window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',show);
+
+/* ---------- options ---------- */
+const SKIN=['#ffe0bd','#f1c27d','#e0ac69','#c68642','#8d5524','#5a3825','#ff5a5f','#7bd389','#6ec6ff','#b388ff','#ffd23f','#cfcfcf'];
+const HAIRC=['#1a1a1a','#4a2c17','#8b5a2b','#d9a441','#f2d16b','#b5472a','#ff4f8b','#3a86ff','#2ec4b6','#9b5de5','#ffffff','#9aa0a6'];
+const EYES=['#5b3a1e','#3a86ff','#2a9d8f','#5b8c3a','#8d99ae','#9b5de5','#e63946','#ffd23f'];
+const HAIR=['Short','Long','Ponytail','Curly','Spiky','Bob','Space buns','Bald'];
+const TOPS=['T-shirt','Long sleeves','Hoodie','Vest top','Stripy top','Jumper','Superhero top','Shirt and tie','Denim jacket','Football shirt','Dress'];
+const DRESS=10;
+const BOTS=['Jeans','Shorts','Skirt','Leggings','Joggers','Long skirt','Tutu','Cargo shorts','Trousers','Kilt'];
+const ACC=['Glasses','Sunglasses','Cap','Crown','Bow','Headphones','Scarf','Necklace','Cape','Hero mask'];
+const GLASSES=['Round','Square','Cat-eye','Heart','Star'];
+const CLOTH=['#e63946','#ff8c1a','#ffd23f','#2a9d8f','#1d6fd8','#3a5fa0','#9b5de5','#ff8fab','#3d2b1f','#2b2b2b','#ffffff','#9aa0a6'];
+const ACCDEF={'Glasses':'#3d2b1f','Sunglasses':'#222222','Cap':'#1d6fd8','Crown':'#ffd23f','Bow':'#ff4f8b','Headphones':'#e63946',
+ 'Scarf':'#ff9f1c','Necklace':'#ffd23f','Cape':'#d62839','Hero mask':'#1f3a5f'};
+
+const H={name:'',skin:'#f1c27d',hair:0,hairC:'#4a2c17',eye:'#5b3a1e',top:0,topC:'#e63946',bot:0,botC:'#3a5fa0',acc:[],accC:{...ACCDEF},glasses:0,age:2};
+const ac=a=>H.accC[a];
+function shade(hex,amt){const n=parseInt(hex.slice(1),16);
+ const f=v=>Math.max(0,Math.min(255,Math.round(v+(amt<0?v*amt:(255-v)*amt))));
+ return '#'+[n>>16,(n>>8)&255,n&255].map(v=>f(v).toString(16).padStart(2,'0')).join('')}
+
+/* ---------- drawing ---------- */
+const O='#3d2b1f',S=`stroke="${O}" stroke-width="3" stroke-linejoin="round"`;
+const limb=(x1,y1,x2,y2,c,w)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${O}" stroke-width="${w+6}" stroke-linecap="round"/><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+const has=a=>H.acc.includes(a);
+const cap=(x1,y1,x2,y2,w,c)=>{const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy)||1,r=w/2,nx=-dy/L*r,ny=dx/L*r,f=v=>v.toFixed(1);
+ return `<path d="M${f(x1+nx)} ${f(y1+ny)}L${f(x2+nx)} ${f(y2+ny)}A${r} ${r} 0 0 0 ${f(x2-nx)} ${f(y2-ny)}L${f(x1-nx)} ${f(y1-ny)}A${r} ${r} 0 0 0 ${f(x1+nx)} ${f(y1+ny)}Z" fill="${c}"/>`};
+const merge=inner=>`<g stroke="${O}" stroke-width="6" stroke-linejoin="round">${inner}</g>${inner}`;
+const armPt=(side,t)=>side<0?[84-16*t,168+90*t]:[156+16*t,168+90*t];
+const TORSO='M80 158 Q120 146 160 158 L158 252 L82 252Z';
+
+function hairBack(c){
+ const f=`fill="${c}" ${S}`;
+ switch(H.hair){
+  case 1:return `<path d="M70 92 Q68 40 120 40 Q172 40 170 92 L178 212 L62 212Z" ${f}/>`;
+  case 2:return `<path d="M150 62 Q214 72 198 186 Q190 142 158 112Z" ${f}/>`;
+  case 3:return `<circle cx="120" cy="86" r="66" ${f}/>`;
+  case 5:return `<path d="M66 96 Q64 38 120 38 Q176 38 174 96 L174 142 L66 142Z" ${f}/>`;
+  case 6:return `<circle cx="78" cy="52" r="21" ${f}/><circle cx="162" cy="52" r="21" ${f}/>`;
+ }return '';
+}
+function hairFront(c){
+ const f=`fill="${c}" ${S}`;
+ const short=`<path d="M72 96 Q70 42 120 43 Q170 42 168 96 Q150 70 120 74 Q90 70 72 96Z" ${f}/>`;
+ switch(H.hair){
+  case 0:case 2:case 6:return short;
+  case 1:return `<path d="M74 92 Q78 48 120 47 Q162 48 166 92 Q140 64 120 70 Q100 64 74 92Z" ${f}/>`;
+  case 3:return `<path d="M74 90 Q80 40 120 40 Q160 40 166 90 Q120 62 74 90Z" ${f}/>`;
+  case 4:return `<path d="M72 92 L74 52 L88 64 L94 30 L108 56 L120 22 L132 56 L146 30 L152 64 L166 52 L168 92 Q144 70 120 74 Q96 70 72 92Z" ${f}/>`;
+  case 5:return `<path d="M72 84 Q74 44 120 44 Q166 44 168 84Z" ${f}/>`;
+ }return '';
+}
+function legs(){return merge(cap(106,240,104,344,22,H.skin)+cap(134,240,136,344,22,H.skin))+
+ `<ellipse cx="100" cy="354" rx="18" ry="9" fill="#5a3e2b" ${S}/><ellipse cx="140" cy="354" rx="18" ry="9" fill="#5a3e2b" ${S}/>`}
+function trousers(c,len,w=30,extra=''){
+ const x1=103-w/2,x2=137-w/2;
+ return `<rect x="${x1}" y="250" width="${w}" height="${len}" fill="${c}" ${S}/><rect x="${x2}" y="250" width="${w}" height="${len}" fill="${c}" ${S}/><path d="M84 246 L156 246 L156 266 L84 266Z" fill="${c}" ${S}/>${extra}`;
+}
+function bottoms(){
+ const c=H.botC,d=shade(c,-.25);
+ switch(H.bot){
+  case 0:return trousers(c,98,30,`<line x1="120" y1="252" x2="120" y2="266" stroke="${O}" stroke-width="2"/>`);
+  case 1:return trousers(c,44);
+  case 2:return `<path d="M86 246 L154 246 L170 312 L70 312Z" fill="${c}" ${S}/>`;
+  case 3:return trousers(c,98,24);
+  case 4:return trousers(c,98,30,`<rect x="88" y="334" width="30" height="12" fill="${d}" ${S}/><rect x="122" y="334" width="30" height="12" fill="${d}" ${S}/>`);
+  case 5:return `<path d="M86 246 L154 246 L174 342 L66 342Z" fill="${c}" ${S}/>`;
+  case 6:return `<path d="M86 246 L154 246 L180 292 L168 284 L156 294 L144 284 L132 294 L120 284 L108 294 L96 284 L84 294 L72 284 L60 292Z" fill="${c}" ${S}/>`;
+  case 7:return trousers(c,48,30,`<rect x="90" y="270" width="14" height="14" fill="${d}" ${S}/><rect x="136" y="270" width="14" height="14" fill="${d}" ${S}/>`);
+  case 8:return trousers(c,98);
+  case 9:return `<clipPath id="kc"><path d="M86 246 L154 246 L168 312 L72 312Z"/></clipPath><path d="M86 246 L154 246 L168 312 L72 312Z" fill="${c}"/>
+   <g clip-path="url(#kc)" stroke="#1f3a5f" stroke-width="5" opacity=".55"><line x1="100" y1="240" x2="100" y2="320"/><line x1="120" y1="240" x2="120" y2="320"/><line x1="140" y1="240" x2="140" y2="320"/><line x1="60" y1="270" x2="180" y2="270"/><line x1="60" y1="294" x2="180" y2="294"/></g>
+   <path d="M86 246 L154 246 L168 312 L72 312Z" fill="none" ${S}/>`;
+ }
+}
+function sleeves(c,t){if(!t)return '';
+ const [lx,ly]=armPt(-1,t),[rx,ry]=armPt(1,t);
+ return limb(84,168,lx,ly,c,22)+limb(156,168,rx,ry,c,22);}
+function top(){
+ const c=H.topC,d=shade(c,-.25);
+ const body=(fill=c,d=TORSO)=>`<path d="${d}" fill="${fill}" ${S}/>`;
+ switch(H.top){
+  case 0:return sleeves(c,.4)+body();
+  case 1:return sleeves(c,.88)+body();
+  case 2:return `<path d="M88 160 Q120 120 152 160Z" fill="${d}" ${S}/>`+sleeves(c,.88)+body()+
+   `<rect x="98" y="212" width="44" height="24" rx="8" fill="${d}" ${S}/><line x1="112" y1="160" x2="110" y2="190" stroke="${O}" stroke-width="3"/><line x1="128" y1="160" x2="130" y2="190" stroke="${O}" stroke-width="3"/>`;
+  case 3:return body(c,'M92 160 Q120 154 148 160 L156 252 L84 252Z');
+  case 4:return sleeves(c,.4)+`<clipPath id="tc"><path d="${TORSO}"/></clipPath><path d="${TORSO}" fill="${c}"/>
+   <g clip-path="url(#tc)" fill="#1f3a5f">${[170,190,210,230].map(y=>`<rect x="70" y="${y}" width="100" height="9"/>`).join('')}</g><path d="${TORSO}" fill="none" ${S}/>`;
+  case 5:return sleeves(c,.88)+body()+`<rect x="82" y="238" width="76" height="14" fill="${d}" ${S}/>`;
+  case 6:return sleeves(c,.88)+body()+`<circle cx="120" cy="198" r="22" fill="#ffd23f" ${S}/><path d="M120 182 L125 194 L138 194 L128 202 L132 214 L120 207 L108 214 L112 202 L102 194 L115 194Z" fill="#d62839"/>`;
+  case 7:return sleeves(c,.88)+body()+`<path d="M104 152 L120 166 L112 176Z M136 152 L120 166 L128 176Z" fill="#fff" ${S}/><path d="M115 166 L125 166 L129 224 L120 236 L111 224Z" fill="#e63946" ${S}/>`;
+  case 8:return sleeves(c,.88)+body('#ffffff')+`<path d="M80 158 Q98 151 108 154 L104 252 L82 252Z" fill="${c}" ${S}/><path d="M160 158 Q142 151 132 154 L136 252 L158 252Z" fill="${c}" ${S}/>`;
+  case 9:return sleeves(c,.4)+body()+`<text x="120" y="222" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="40" fill="#fff" stroke="${O}" stroke-width="2">10</text>`;
+  case 10:return `<path d="M84 236 L156 236 L180 318 L60 318Z" fill="${c}" ${S}/>`+sleeves(c,.26)+body()+
+   `<rect x="82" y="232" width="76" height="10" fill="${d}" ${S}/><circle cx="120" cy="237" r="7" fill="${d}" ${S}/>`;
+ }
+}
+function face(){
+ const e=x=>`<ellipse cx="${x}" cy="98" rx="10" ry="11" fill="#fff" ${S}/><circle cx="${x}" cy="99" r="6.5" fill="${H.eye}"/><circle cx="${x}" cy="99" r="3" fill="#111"/><circle cx="${x+2.5}" cy="96" r="1.8" fill="#fff"/>`;
+ const brow=H.hair===7?O:H.hairC;
+ return e(102)+e(138)+
+  `<path d="M92 82 Q102 76 112 82 M128 82 Q138 76 148 82" fill="none" stroke="${brow}" stroke-width="4" stroke-linecap="round"/>
+  <path d="M120 106 Q115 114 122 115" fill="none" stroke="${O}" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="94" cy="117" r="6" fill="#ff8fab" opacity=".45"/><circle cx="146" cy="117" r="6" fill="#ff8fab" opacity=".45"/>
+  <path d="M106 122 Q120 134 134 122" fill="none" stroke="${O}" stroke-width="3" stroke-linecap="round"/>`;
+}
+function glasses(){
+ const g=ac('Glasses'),both=f=>f(102,-1)+f(138,1);let lens;
+ switch(H.glasses){
+  case 0:lens=both(x=>`<circle cx="${x}" cy="98" r="15"/>`);break;
+  case 1:lens=both(x=>`<rect x="${x-16}" y="86" width="32" height="24" rx="3"/>`);break;
+  case 2:lens=both((x,k)=>`<path d="M${x-15*k} 90 Q${x} 84 ${x+14*k} 91 L${x+12*k} 106 Q${x} 112 ${x-11*k} 106 L${x-18*k} 84Z"/>`);break;
+  case 3:lens=both(x=>`<path d="M${x} 112 C${x-22} 98 ${x-14} 80 ${x} 92 C${x+14} 80 ${x+22} 98 ${x} 112Z"/>`);break;
+  case 4:lens=both(x=>{const pts=[];for(let i=0;i<10;i++){const r=i%2?8:18,a=Math.PI/5*i-Math.PI/2;pts.push((x+r*Math.cos(a)).toFixed(1)+','+(98+r*Math.sin(a)).toFixed(1))}return `<polygon points="${pts.join(' ')}"/>`});break;
+ }
+ return `<g fill="none" stroke="${g}" stroke-width="4" stroke-linejoin="round">${lens}<path d="M117 98 h6 M87 96 L74 92 M153 96 L166 92"/></g>`;
+}
+const AGES=[['Baby',.5,.95],['Toddler',.62,.9],['Kid',.78,.86],['Teen',.92,.8],['Adult',1.02,.76],['Elderly',.98,.76]];
+function wrinkles(){return `<g fill="none" stroke="${O}" stroke-width="2" stroke-linecap="round" opacity=".55">
+ <path d="M86 92 l-6 -3 M86 100 l-7 1 M154 92 l6 -3 M154 100 l7 1"/><path d="M100 116 Q97 123 101 129 M140 116 Q143 123 139 129"/>
+ <path d="M106 66 Q120 62 134 66 M108 72 Q120 68 132 72"/></g>`}
+const SLEEVE=[.4,.88,.88,0,.4,.88,.88,.88,.88,.4,.26];
+function crawlBody(){
+ const s=H.skin,far=shade(s,-.15),dress=H.top===DRESS,tc=H.topC,bc=dress?tc:H.botC;
+ const longLegs=!dress&&[0,3,4,8].includes(H.bot),thighC=dress||![1,7].includes(H.bot)&&!longLegs?s:bc;
+ const p=[];
+ const lerp=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
+ const arm=(sh,hd,col,skin)=>{let o=cap(sh[0],sh[1],hd[0],hd[1],15,skin);const t=SLEEVE[H.top];
+  if(t){const e=lerp(sh,hd,t);o+=cap(sh[0],sh[1],e[0],e[1],19,col)}
+  return merge(o+`<circle cx="${hd[0]}" cy="${hd[1]}" r="9" fill="${skin}"/>`)};
+ const leg=(hip,knee,foot,skin,dark)=>{const tc2=thighC===s?skin:(dark?shade(thighC,-.15):thighC),sc=longLegs?tc2:skin;
+  return merge(cap(knee[0],knee[1],foot[0],foot[1],15,sc)+cap(hip[0],hip[1],knee[0],knee[1],18,tc2)+
+  `<ellipse cx="${foot[0]+6}" cy="${foot[1]-2}" rx="9" ry="7" fill="${skin}"/>`)};
+ p.push(`<ellipse cx="140" cy="364" rx="92" ry="7" fill="#3d2b1f" opacity=".12"/>`);
+ p.push(leg([188,300],[176,354],[214,352],far,true));
+ p.push(arm([128,296],[128,354],shade(tc,-.15),far));
+ p.push(leg([176,304],[164,358],[204,358],s,false));
+ p.push(arm([110,298],[104,356],tc,s));
+ p.push(merge(`<circle cx="182" cy="298" r="28" fill="${bc}"/><ellipse cx="140" cy="300" rx="50" ry="26" fill="${tc}"/>`));
+ if(H.top===4)p.push(`<clipPath id="bc"><ellipse cx="140" cy="300" rx="50" ry="26"/></clipPath><g clip-path="url(#bc)" stroke="#1f3a5f" stroke-width="7">${[110,130,150,170].map(x=>`<line x1="${x}" y1="270" x2="${x}" y2="330"/>`).join('')}</g><ellipse cx="140" cy="300" rx="50" ry="26" fill="none" ${S}/>`);
+ if(has('Cape'))p.push(`<path d="M104 286 Q150 262 200 280 L206 304 Q156 290 108 304Z" fill="${ac('Cape')}" ${S}/>`);
+ return `<g transform="translate(4 0)">${p.join('')}</g>`;
+}
+function dummy(){return `<circle cx="120" cy="138" r="6" fill="none" stroke="#5aa9e6" stroke-width="3"/><ellipse cx="120" cy="126" rx="15" ry="9" fill="#8ecae6" ${S}/><circle cx="120" cy="126" r="3.5" fill="#5aa9e6"/>`}
+function draw(){
+ const s=H.skin,[,sB,sH]=AGES[H.age];
+ const GROUND=365,neckY=GROUND-(GROUND-140)*sB;
+ const bodyT=`translate(120 ${GROUND}) scale(${sB}) translate(-120 -${GROUND})`;
+ const headT=`translate(120 ${neckY}) scale(${sH}) translate(-120 -140)`;
+ const g=(t,parts)=>`<g transform="${t}">${parts.join('')}</g>`;
+ const capeP=[],hairB=[hairBack(H.hairC)],body=[],head=[];
+ if(has('Cape'))capeP.push(`<path d="M84 160 L156 160 L184 346 L56 346Z" fill="${ac('Cape')}" ${S}/>`);
+ body.push(legs());if(H.top!==DRESS)body.push(bottoms());
+ body.push(merge(cap(84,168,68,256,18,s)+`<circle cx="68" cy="260" r="11" fill="${s}"/>`)+merge(cap(156,168,172,256,18,s)+`<circle cx="172" cy="260" r="11" fill="${s}"/>`));
+ body.push(`<rect x="108" y="120" width="24" height="38" fill="${s}" ${S}/>`);
+ body.push(top());
+ if(has('Necklace'))body.push(`<path d="M104 152 Q120 178 136 152" fill="none" stroke="${ac('Necklace')}" stroke-width="3"/><circle cx="120" cy="170" r="6" fill="${ac('Necklace')}" ${S}/>`);
+ if(has('Scarf'))body.push(`<rect x="128" y="148" width="15" height="48" rx="3" fill="${ac('Scarf')}" ${S}/><path d="M98 138 Q120 154 142 138 L148 154 Q120 172 92 154Z" fill="${ac('Scarf')}" ${S}/>`);
+ head.push(`<circle cx="72" cy="102" r="10" fill="${s}" ${S}/><circle cx="168" cy="102" r="10" fill="${s}" ${S}/><circle cx="120" cy="95" r="48" fill="${s}" ${S}/>`);
+ if(has('Hero mask'))head.push(`<path d="M74 88 Q120 78 166 88 L164 110 Q140 116 120 106 Q100 116 76 110Z" fill="${ac('Hero mask')}" ${S}/>`);
+ head.push(face());
+ if(AGES[H.age][0]==='Elderly')head.push(wrinkles());
+ head.push(hairFront(H.hairC));
+ if(has('Glasses'))head.push(glasses());
+ if(has('Sunglasses'))head.push(`<g stroke="${O}" stroke-width="4"><rect x="86" y="88" width="30" height="20" rx="8" fill="${ac('Sunglasses')}"/><rect x="124" y="88" width="30" height="20" rx="8" fill="${ac('Sunglasses')}"/><path d="M116 96 h8 M86 94 L74 92 M154 94 L166 92" fill="none"/></g>`);
+ if(has('Headphones'))head.push(`<path d="M70 102 Q70 36 120 36 Q170 36 170 102" fill="none" stroke="#333" stroke-width="8"/><rect x="60" y="88" width="18" height="32" rx="7" fill="${ac('Headphones')}" ${S}/><rect x="162" y="88" width="18" height="32" rx="7" fill="${ac('Headphones')}" ${S}/>`);
+ if(has('Cap'))head.push(`<path d="M72 80 Q74 36 120 36 Q166 36 168 80Z" fill="${ac('Cap')}" ${S}/><path d="M120 72 Q160 70 190 82 Q160 90 120 84Z" fill="${ac('Cap')}" ${S}/>`);
+ if(has('Crown'))head.push(`<path d="M90 52 L88 18 L104 36 L120 12 L136 36 L152 18 L150 52Z" fill="${ac('Crown')}" ${S}/><circle cx="120" cy="40" r="4" fill="#e63946"/><circle cx="102" cy="44" r="3" fill="#3a86ff"/><circle cx="138" cy="44" r="3" fill="#3a86ff"/>`);
+ if(has('Bow'))head.push(`<path d="M154 54 L136 42 L138 66Z M154 54 L172 42 L170 66Z" fill="${ac('Bow')}" ${S}/><circle cx="154" cy="54" r="6" fill="${ac('Bow')}" ${S}/>`);
+ let svg;
+ if(AGES[H.age][0]==='Baby'){
+  head.splice(head.indexOf(face())+1,0,dummy());
+  const hT=`translate(70 332) scale(.85) translate(-120 -140)`;
+  svg=`<clipPath id="floor"><rect width="240" height="368"/></clipPath><g clip-path="url(#floor)">`+crawlBody()+g(hT,hairB)+g(hT,head)+`</g>`;
+ }else svg=g(bodyT,capeP)+g(headT,hairB)+g(bodyT,body)+g(headT,head);
+ $('hpic').innerHTML=`<svg viewBox="0 0 240 370" role="img" aria-label="Preview of your character">${svg}</svg>`;
+ const n=$('hname');n.textContent=H.name||'Your character';n.classList.toggle('empty',!H.name);
+}
+
+/* ---------- controls ---------- */
+function swatchRow(el,list,get,set,label){
+ el.innerHTML=list.map(c=>`<button class="dot" data-c="${c}" style="background:${c}" aria-label="${label} ${c}"></button>`).join('')+
+  `<label class="any"><input type="color" aria-label="Any ${label.toLowerCase()} colour">Any colour</label>`;
+ const inp=el.querySelector('input');
+ const sync=()=>{let hit=false;
+  el.querySelectorAll('.dot').forEach(d=>{const on=d.dataset.c===get();hit=hit||on;d.setAttribute('aria-pressed',on)});
+  el.querySelector('.any').classList.toggle('on',!hit);inp.value=get();};
+ el.addEventListener('click',e=>{const d=e.target.closest('.dot');if(d){set(d.dataset.c);sync();draw()}});
+ inp.addEventListener('input',e=>{set(e.target.value);sync();draw()});
+ sync();
+}
+const swatches=(id,list,key,label)=>swatchRow($(id),list,()=>H[key],v=>H[key]=v,label);
+function chipRow(el,list,isOn,pick){
+ el.innerHTML=list.map((n,i)=>`<button class="chip" data-i="${i}">${n}</button>`).join('');
+ const sync=()=>el.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',isOn(+b.dataset.i)));
+ el.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;pick(+b.dataset.i);sync();draw()});
+ sync();
+}
+function dressNote(){$('dressNote').hidden=H.top!==DRESS;}
+function accExtra(){
+ const box=$('accExtra');box.innerHTML='';
+ if(!H.acc.length)return;
+ const wrap=document.createElement('div');wrap.className='extra';box.appendChild(wrap);
+ if(has('Glasses')){
+  wrap.insertAdjacentHTML('beforeend','<h3>Glasses style</h3><div class="chips"></div>');
+  chipRow(wrap.lastElementChild,GLASSES,i=>H.glasses===i,i=>H.glasses=i);
+ }
+ ACC.filter(has).forEach(a=>{
+  wrap.insertAdjacentHTML('beforeend',`<h3>${a} colour</h3><div class="sw small"></div>`);
+  swatchRow(wrap.lastElementChild,CLOTH,()=>H.accC[a],v=>H.accC[a]=v,a);
+ });
+}
+swatches('skinSw',SKIN,'skin','Skin');
+chipRow($('ageCh'),AGES.map(x=>x[0]),i=>H.age===i,i=>H.age=i);
+chipRow($('hairCh'),HAIR,i=>H.hair===i,i=>H.hair=i);
+swatches('hairSw',HAIRC,'hairC','Hair');
+swatches('eyeSw',EYES,'eye','Eye');
+chipRow($('topCh'),TOPS,i=>H.top===i,i=>{H.top=i;dressNote()});
+swatches('topSw',CLOTH,'topC','Top');
+chipRow($('botCh'),BOTS,i=>H.bot===i,i=>H.bot=i);
+swatches('botSw',CLOTH,'botC','Bottom');
+chipRow($('accCh'),ACC,i=>has(ACC[i]),i=>{const a=ACC[i];H.acc=has(a)?H.acc.filter(x=>x!==a):[...H.acc,a];accExtra()});
+$('nameIn').addEventListener('input',e=>{H.name=e.target.value.trim();draw()});
+draw();
+if(location.hostname.endsWith('github.io'))$('allp').hidden=false;
+show();
+}
+</script>
+</body>
+</html>
