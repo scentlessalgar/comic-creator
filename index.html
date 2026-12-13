@@ -107,6 +107,23 @@ h1{font:400 clamp(44px,7vw,64px)/1.05 Chewy,"Comic Sans MS",cursive;letter-spaci
 .obj svg{display:block;width:100%;height:auto;pointer-events:none}
 .obj.on{outline:3px dashed #ff4f8b;outline-offset:2px}
 .obj:active{cursor:grabbing}
+.acct{position:absolute;top:14px;right:16px;z-index:20;display:inline-flex;align-items:center;gap:8px;min-height:44px;max-width:60vw;padding:0 16px;background:var(--card);color:var(--ink);border:3px solid var(--line);border-radius:12px;font:600 16px system-ui,sans-serif;cursor:pointer}
+.acct span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acct:hover{background:#fde2ea}
+dialog.box{width:min(380px,calc(100vw - 32px));border:3px solid var(--line);border-radius:16px;padding:22px;background:var(--card);color:var(--ink)}
+dialog.box::backdrop{background:rgba(61,43,31,.35)}
+dialog.box h2{font:400 30px/1.1 Chewy,"Comic Sans MS",cursive;margin:0 0 6px}
+dialog.box p{margin:0 0 14px}
+dialog.box input{display:block;width:100%;box-sizing:border-box;min-height:44px;margin:0 0 10px;padding:0 12px;font:16px system-ui,sans-serif;border:3px solid var(--line);border-radius:12px}
+dialog.box .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+dialog.box button{min-height:44px;padding:0 16px;border:3px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:600 16px system-ui,sans-serif;cursor:pointer}
+dialog.box button.main{background:var(--accent)}
+dialog.box button.link{border:0;background:none;padding:0 4px;min-height:36px;text-decoration:underline;font-weight:500}
+dialog.box .gbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%}
+dialog.box .or{display:flex;align-items:center;gap:10px;margin:14px 0;color:var(--mute);font-size:14px}
+dialog.box .or::before,dialog.box .or::after{content:"";flex:1;border-top:2px solid #e5ddd5}
+dialog.box .err{min-height:22px;margin:4px 0 8px;color:#b00020;font-weight:600;font-size:15px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:30;max-width:calc(100vw - 32px);padding:10px 18px;background:var(--card);border:3px solid var(--line);border-radius:12px;font-weight:600}
 .savebar{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;justify-content:center}
 .savebar input{flex:1 1 140px;min-height:44px;padding:0 12px;font:16px system-ui,sans-serif;border:3px solid var(--line);border-radius:12px}
 .savebtn{min-height:44px;padding:0 18px;border:3px solid var(--line);border-radius:22px;background:#ff8fab;color:#111;font:700 16px system-ui,sans-serif;cursor:pointer}
@@ -129,6 +146,31 @@ h1{font:400 clamp(44px,7vw,64px)/1.05 Chewy,"Comic Sans MS",cursive;letter-spaci
 </style>
 </head>
 <body>
+<button class="acct" id="acctBtn" type="button" hidden><span id="acctTxt">Log in</span></button>
+<dialog class="box" id="loginBox" aria-labelledby="loginH">
+ <h2 id="loginH">Log in</h2>
+ <p>Log in to keep your characters and story safe online, so they're there on any computer.</p>
+ <button type="button" class="gbtn" id="gBtn"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.9 6.1C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 7l7.2 5.6c4.2-3.9 7.1-9.6 7.1-17.1z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.2-5.6c-2 1.4-4.7 2.3-8.7 2.3-6.3 0-11.6-4.2-13.5-9.9l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>Log in with Google</button>
+ <div class="or">or use email</div>
+ <form id="emailForm">
+  <input type="email" id="lEmail" placeholder="Email" autocomplete="email" aria-label="Email" required>
+  <input type="password" id="lPass" placeholder="Password (at least 6 letters or numbers)" autocomplete="current-password" aria-label="Password" required minlength="6">
+  <p class="err" id="lErr" role="alert"></p>
+  <div class="row"><button type="submit" class="main" id="lIn">Log in</button><button type="button" id="lNew">Make a new account</button></div>
+  <div class="row"><button type="button" class="link" id="lForgot">Forgot password?</button><button type="button" class="link" id="lClose">Not now</button></div>
+ </form>
+</dialog>
+<dialog class="box" id="outBox" aria-labelledby="outH">
+ <h2 id="outH">Your account</h2>
+ <p>Logged in as <b id="outWho"></b>. Your characters and story save online.</p>
+ <div class="row"><button type="button" class="main" id="outBtn">Log out</button><button type="button" id="outClose">Close</button></div>
+</dialog>
+<dialog class="box" id="copyBox" aria-labelledby="copyH">
+ <h2 id="copyH">Bring your saves?</h2>
+ <p id="copyTxt"></p>
+ <div class="row"><button type="button" class="main" id="copyYes">Yes, copy them</button><button type="button" id="copyNo">No thanks</button></div>
+</dialog>
+<p class="toast" id="toast" role="status" hidden></p>
 <main id="home">
  <a class="back" id="allp" href="https://scentlessalgar.github.io/" hidden>← All projects</a>
  <h1 class="brand"><svg viewBox="1 1 22 22" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="5" fill="#FCDDE7"/><path d="M17.2 8.4Q21.8 8.6 21.2 14.6Q20.8 18.2 18.6 19.4Q20 15.6 17.4 12.6Z" fill="#4A2C17" stroke="#3D2B1F" stroke-width=".8" stroke-linejoin="round"/><path d="M16.6 8.6L18.2 7.8L18.6 9.6L17.1 10.1Z" fill="#FF5FA2" stroke="#3D2B1F" stroke-width=".6" stroke-linejoin="round"/><circle cx="12" cy="13.4" r="6.6" fill="#F1C27D" stroke="#3D2B1F" stroke-width=".9"/><path d="M5.5 13Q5.2 6.2 12 6.3Q18.8 6.2 18.5 13Q16.8 9.6 12 10Q7.2 9.6 5.5 13Z" fill="#4A2C17" stroke="#3D2B1F" stroke-width=".9" stroke-linejoin="round"/><circle cx="9.6" cy="13.8" r="1.1" fill="#fff"/><circle cx="14.4" cy="13.8" r="1.1" fill="#fff"/><circle cx="9.7" cy="13.9" r=".6" fill="#3D2B1F"/><circle cx="14.5" cy="13.9" r=".6" fill="#3D2B1F"/><g fill="none" stroke="#3D2B1F" stroke-width=".75"><circle cx="9.6" cy="13.8" r="2"/><circle cx="14.4" cy="13.8" r="2"/><path d="M11.6 13.7h0.8M7.6 13.4L5.8 13M16.4 13.4L18.2 13"/></g><circle cx="8" cy="16.3" r=".9" fill="#FF8FAB" opacity=".5"/><circle cx="16" cy="16.3" r=".9" fill="#FF8FAB" opacity=".5"/><path d="M10.2 16.8Q12 18.2 13.8 16.8" fill="none" stroke="#3D2B1F" stroke-width=".8" stroke-linecap="round"/></svg>Comic Creator</h1>
@@ -1590,7 +1632,16 @@ for(const t in AN){const a=AN[t],re=()=>animalDraw(t);
 /* ---------- saving characters ---------- */
 const store={get(k,d){try{const v=localStorage.getItem('cc_'+k);return v?JSON.parse(v):d}catch(e){return d}},
  set(k,v){try{localStorage.setItem('cc_'+k,JSON.stringify(v));return true}catch(e){return false}}};
-let CHARS=store.get('chars',[]);
+/* Save format version. Bump it ONLY when the shape of a saved story or character changes,
+   and add a step to MIGRATE that turns the old shape into the new one. */
+const SAVE_V=1;
+const MIGRATE={
+ // example for the future:  1:{story:d=>{...change d...;return d}, char:c=>{...;return c}},
+};
+function upgrade(x,kind){if(!x)return x;let v=x.v||1;
+ while(v<SAVE_V){const step=MIGRATE[v]&&MIGRATE[v][kind];if(step)x=step(x);v++}
+ x.v=SAVE_V;return x}
+let CHARS=store.get('chars',[]).map(c=>upgrade(c,'char')),USER=null;
 const MAKERS=[
  {main:'human',pic:'hpic',draw:()=>draw(),kind:'Human',name:()=>H.name},
  {main:'unicorn',pic:'upic',draw:()=>uniDraw(),kind:'Unicorn'},
@@ -1609,9 +1660,13 @@ MAKERS.forEach(m=>{
   const inp=bar.querySelector('input'),nm=(m.name?m.name():inp.value.trim())||('My '+m.kind.toLowerCase());
   PLAIN=true;m.draw();const raw=pic.innerHTML;PLAIN=false;m.draw();
   const id='c'+Date.now().toString(36);
-  CHARS.push({id,kind:m.kind,name:nm,svg:uniq(raw,id)});
-  const ok=store.set('chars',CHARS);
-  bar.querySelector('.savemsg').textContent=ok?`Saved "${nm}"! You can use it in your story now.`:'Saving isn’t working in this browser, sorry.';
+  const c={v:SAVE_V,id,kind:m.kind,name:nm,svg:uniq(raw,id)};CHARS.push(c);
+  const msg=bar.querySelector('.savemsg');
+  if(USER){msg.textContent='Saving…';
+   cloudChar(c).then(()=>msg.textContent=`Saved "${nm}" to your account! You can use it in your story now.`)
+    .catch(()=>{CHARS=CHARS.filter(x=>x.id!==id);msg.textContent='Couldn’t save online. Check your internet and try again.'});
+  }else{const ok=store.set('chars',CHARS);
+   msg.textContent=ok?`Saved "${nm}" on this computer! Log in to keep it online.`:'Saving isn’t working in this browser, sorry.';}
  });
 });
 function renderSaved(){
@@ -1620,7 +1675,12 @@ function renderSaved(){
 }
 $('savedGrid').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if(!b.classList.contains('sure')){b.classList.add('sure');b.textContent='Tap again to delete';return}
- CHARS=CHARS.filter(c=>c.id!==b.dataset.id);store.set('chars',CHARS);renderSaved()});
+ const id=b.dataset.id,gone=CHARS.find(c=>c.id===id);
+ // keep a copy of the picture in any story box that uses this character
+ if(gone){let used=false;ST.panels.forEach(P=>P&&P.objs.forEach(o=>{if(o.k==='char'&&o.ref===id){o.svg=gone.svg;used=true}}));if(used)stSave()}
+ CHARS=CHARS.filter(c=>c.id!==id);
+ if(USER)cloudDelChar(id).catch(()=>toast('Couldn’t delete online. Check your internet.'));else store.set('chars',CHARS);
+ renderSaved()});
 
 /* ---------- backgrounds and items ---------- */
 const BGS=[
@@ -1658,9 +1718,12 @@ const STL=[
  {n:'Big top, two below',a:['a a','b c']},{n:'Tall left, two right',a:['a b','a c']},{n:'Four boxes',a:['a b','c d']},
  {n:'Big top, four below',a:['a a','b c','d e']},{n:'Six boxes',a:['a b','c d','e f']},{n:'Three in a row',a:['a b c']},
  {n:'Wide, two, wide',a:['a a','b c','d d']},{n:'Nine boxes',a:['a b c','d e f','g h i']}];
-const ST=Object.assign({title:'',by:'',lay:4,shape:0,panels:[]},store.get('story',{}));
+const ST=Object.assign({title:'',by:'',lay:4,shape:0,panels:[]},upgrade(store.get('story',{}),'story'));
 ST.sel=null;ST.obj=null;
-const stSave=()=>store.set('story',{title:ST.title,by:ST.by,lay:ST.lay,shape:ST.shape,panels:ST.panels});
+const stData=()=>({v:SAVE_V,title:ST.title,by:ST.by,lay:ST.lay,shape:ST.shape,panels:ST.panels});
+let stTimer=null;
+const stSave=()=>{if(!USER){store.set('story',stData());return}
+ clearTimeout(stTimer);stTimer=setTimeout(()=>cloudStory(stData()).catch(e=>toast(e.message==='big'?'Your story is too big to save online. Try removing some characters.':'Couldn’t save your story online. Check your internet.')),800)};
 const STAR=['.72','1.414','1'];
 const stAreas=a=>a.map(r=>`'${r}'`).join(' ');
 const stLetters=a=>[...new Set(a.join(' ').split(' '))];
@@ -1740,6 +1803,89 @@ const endDrag=()=>{if(drag){drag=null;stSave()}};
 $('cgrid').addEventListener('pointerup',endDrag);$('cgrid').addEventListener('pointercancel',endDrag);
 $('cgrid').addEventListener('keydown',e=>{const p=e.target.closest('.cpanel');if(p&&(e.key==='Enter'||e.key===' ')){e.preventDefault();ST.sel=+p.dataset.i;ST.obj=null;storyDraw()}});
 function onScreen(c){if(c==='story')stRefreshChars();if(c==='characters')renderSaved()}
+const curScreen=()=>{const h=location.hash.slice(1);return SCREENS.includes(h)?h:'home'};
+
+/* ---------- accounts and online saving (Firebase) ---------- */
+const FB_CONFIG={apiKey:"AIzaSyD_OLL6oqEnr3q0k9lhM7ssSwdX5_O5QQM",authDomain:"comic-creator-ca904.firebaseapp.com",
+ projectId:"comic-creator-ca904",storageBucket:"comic-creator-ca904.firebasestorage.app",messagingSenderId:"490881240614",
+ appId:"1:490881240614:web:1e9bf9186b637a756d60e7"};
+const FB_JS='https://www.gstatic.com/firebasejs/10.14.1/firebase-';
+let AUTH=null,DB=null;
+const me=()=>DB.collection('users').doc(USER.uid);
+function cloudChar(c){return me().collection('chars').doc(c.id).set({v:SAVE_V,kind:c.kind,name:c.name,svg:c.svg,t:Date.now()})}
+function cloudDelChar(id){return me().collection('chars').doc(id).delete()}
+function cloudStory(d){
+ if(!USER)return Promise.resolve();
+ // drop picture copies of characters that are still saved, to keep the story small
+ const slim=JSON.stringify(d,(k,v)=>v&&v.k==='char'&&CHARS.some(c=>c.id===v.ref)?Object.assign({},v,{svg:undefined}):v);
+ if(slim.length>900000)return Promise.reject(new Error('big'));
+ return me().collection('meta').doc('story').set({data:slim,t:Date.now()});
+}
+let tT=null;
+function toast(m){const t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(tT);tT=setTimeout(()=>t.hidden=true,4000)}
+function useStory(d){
+ Object.assign(ST,{title:'',by:'',lay:4,shape:0,panels:[]},d||{});ST.sel=null;ST.obj=null;
+ $('stTitle').value=ST.title;$('stBy').value=ST.by;storyDraw();onScreen(curScreen());
+}
+const hasStory=d=>!!(d&&(d.title||d.by||(d.panels||[]).some(P=>P&&(P.bg||P.objs.length))));
+async function loadCloud(){
+ const [cs,sd]=await Promise.all([me().collection('chars').get(),me().collection('meta').doc('story').get()]);
+ CHARS=cs.docs.map(d=>upgrade(Object.assign({id:d.id},d.data()),'char')).sort((a,b)=>a.t-b.t);
+ const cloud=sd.exists?upgrade(JSON.parse(sd.data().data),'story'):null;
+ useStory(cloud);
+ // offer to copy things saved on this computer into the account
+ const asked=store.get('copied',[]);if(asked.includes(USER.uid))return;
+ const localC=store.get('chars',[]).map(c=>upgrade(c,'char')).filter(c=>!CHARS.some(x=>x.id===c.id)),localS=upgrade(store.get('story',{}),'story');
+ const takeS=!hasStory(cloud)&&hasStory(localS);
+ if(!localC.length&&!takeS)return;
+ const bits=[];if(localC.length)bits.push(localC.length===1?'1 character':localC.length+' characters');if(takeS)bits.push('a story');
+ $('copyTxt').textContent=`This computer has ${bits.join(' and ')} saved on it. Copy ${bits.length>1||localC.length>1?'them':'it'} into your account?`;
+ $('copyBox').showModal();
+ const done=()=>{store.set('copied',asked.concat(USER.uid));$('copyBox').close()};
+ $('copyYes').onclick=async()=>{done();
+  try{CHARS=CHARS.concat(localC);await Promise.all(localC.map(cloudChar));
+   if(takeS){useStory(localS);await cloudStory(stData())}
+   onScreen(curScreen());toast('Copied! They’re in your account now.')}
+  catch(e){toast('Some things didn’t copy. Check your internet.')}};
+ $('copyNo').onclick=done;
+}
+function acctLabel(){const b=$('acctBtn');b.hidden=false;
+ $('acctTxt').textContent=USER?'👤 '+(USER.displayName||USER.email):'Log in'}
+const ERR={'auth/invalid-credential':'That email or password isn’t right.','auth/wrong-password':'That password isn’t right.',
+ 'auth/user-not-found':'There’s no account with that email yet. Try “Make a new account”.','auth/email-already-in-use':'There’s already an account with that email. Try “Log in”.',
+ 'auth/weak-password':'Passwords need at least 6 letters or numbers.','auth/invalid-email':'That doesn’t look like an email address.',
+ 'auth/missing-password':'Please type a password.','auth/too-many-requests':'Too many tries. Wait a minute and try again.',
+ 'auth/network-request-failed':'Can’t reach the internet right now.','auth/unauthorized-domain':'Google log in doesn’t work on this web address yet. Try the live site.',
+ 'auth/operation-not-supported-in-this-environment':'Google log in needs the live website, not a file on your computer.'};
+const say=e=>{if(e&&(e.code==='auth/popup-closed-by-user'||e.code==='auth/cancelled-popup-request'))return;$('lErr').textContent=ERR[e&&e.code]||'Something went wrong. Please try again.'};
+$('acctBtn').addEventListener('click',()=>{
+ if(!AUTH){toast('Logging in isn’t available here. Try the live website.');return}
+ if(USER){$('outWho').textContent=USER.displayName||USER.email;$('outBox').showModal()}
+ else{$('lErr').textContent='';$('loginBox').showModal()}});
+$('lClose').addEventListener('click',()=>$('loginBox').close());
+$('outClose').addEventListener('click',()=>$('outBox').close());
+$('outBtn').addEventListener('click',()=>{$('outBox').close();AUTH.signOut()});
+$('gBtn').addEventListener('click',()=>{$('lErr').textContent='';
+ AUTH.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(e=>{
+  if(e.code==='auth/popup-blocked')AUTH.signInWithRedirect(new firebase.auth.GoogleAuthProvider());else say(e)})});
+const creds=()=>[$('lEmail').value.trim(),$('lPass').value];
+$('emailForm').addEventListener('submit',e=>{e.preventDefault();$('lErr').textContent='';AUTH.signInWithEmailAndPassword(...creds()).catch(say)});
+$('lNew').addEventListener('click',()=>{$('lErr').textContent='';
+ if(!$('emailForm').reportValidity())return;AUTH.createUserWithEmailAndPassword(...creds()).catch(say)});
+$('lForgot').addEventListener('click',()=>{const em=$('lEmail').value.trim();
+ if(!em){$('lErr').textContent='Type your email first, then tap “Forgot password?”.';return}
+ AUTH.sendPasswordResetEmail(em).then(()=>$('lErr').textContent='Check your email for a link to reset your password.').catch(say)});
+const loadJs=n=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=FB_JS+n+'-compat.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+acctLabel();
+loadJs('app').then(()=>Promise.all([loadJs('auth'),loadJs('firestore')])).then(()=>{
+ firebase.initializeApp(FB_CONFIG);AUTH=firebase.auth();DB=firebase.firestore();
+ AUTH.onAuthStateChanged(async u=>{
+  USER=u;acctLabel();
+  const fresh=$('loginBox').open;if(fresh)$('loginBox').close();
+  if(u){try{await loadCloud();if(fresh)toast('Logged in. Your saves are online.')}catch(e){toast('Logged in, but couldn’t load your saves. Check your internet.')}}
+  else{CHARS=store.get('chars',[]).map(c=>upgrade(c,'char'));useStory(upgrade(store.get('story',{}),'story'))}
+ });
+}).catch(()=>{/* no internet or blocked: saving stays on this computer */});
 storyDraw();
 if(location.hostname.endsWith('github.io'))$('allp').hidden=false;
 show();
