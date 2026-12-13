@@ -71,6 +71,55 @@ h1{font:400 clamp(44px,7vw,64px)/1.05 Chewy,"Comic Sans MS",cursive;letter-spaci
 .sw.small .any{min-height:38px}
 .hint{margin:0 0 10px;padding:8px 12px;background:#f3ecff;border-radius:10px;font-size:15px}
 .extra{margin-top:14px;padding-top:12px;border-top:2px dashed #d8cfc6}
+.storymaker{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:20px;align-items:start}
+.pagewrap{display:flex;justify-content:center}
+.cpage{background:#fff;border:3px solid var(--line);border-radius:6px;box-shadow:8px 8px 0 rgba(61,43,31,.25);padding:16px;display:flex;flex-direction:column;
+ width:min(100%,calc((100vh - 120px) * var(--ar,.72)));aspect-ratio:var(--ar,.72)}
+.ctitle{text-align:center;padding-bottom:10px}
+.ctitle span{display:block;font:400 clamp(24px,3.6vw,40px)/1.05 Chewy,"Comic Sans MS",cursive;overflow-wrap:anywhere}
+.ctitle small{font-weight:600;color:var(--mute);font-size:15px}
+.ctitle .ph{color:#c9bfb6}
+.cgrid{flex:1;display:grid;gap:10px;min-height:0}
+.cpanel{position:relative;border:4px solid var(--line);background:#fff;cursor:pointer;border-radius:3px}
+.cpanel span{position:absolute;left:8px;top:4px;font:400 20px Chewy,cursive;color:#d6ccc3}
+.cpanel:hover{background:#fffaf0}
+.cpanel.sel{background:#fff6c9;box-shadow:0 0 0 4px #ff8fab}
+.cpanel:focus-visible{outline:4px solid #b39ddb}
+.lays{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.lay{aspect-ratio:3/4;padding:5px;border:3px solid var(--line);border-radius:8px;background:#fff;cursor:pointer;display:grid;gap:3px}
+.lay i{background:#e8e0d8;border-radius:2px}
+.lay[aria-pressed=true]{background:var(--ink)}
+.lay[aria-pressed=true] i{background:#ff8fab}
+.lay:focus-visible{outline:4px solid #b39ddb;outline-offset:2px}
+.mix{margin-top:12px}
+.side{display:grid;gap:16px}
+.behead{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.behead h2{margin:0}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px}
+.thumb{aspect-ratio:1;padding:4px;border:3px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.thumb svg{width:100%;height:100%;display:block}
+.thumb.bg{aspect-ratio:4/3;padding:0}
+.thumb[aria-pressed=true]{box-shadow:0 0 0 3px #fff,0 0 0 6px #ff4f8b}
+.thumb:focus-visible{outline:4px solid #b39ddb}
+.cpanel{overflow:hidden;touch-action:none}
+.pbg{position:absolute;inset:0}.pbg svg{width:100%;height:100%;display:block}
+.obj{position:absolute;cursor:grab;user-select:none;touch-action:none}
+.obj svg{display:block;width:100%;height:auto;pointer-events:none}
+.obj.on{outline:3px dashed #ff4f8b;outline-offset:2px}
+.obj:active{cursor:grabbing}
+.savebar{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;justify-content:center}
+.savebar input{flex:1 1 140px;min-height:44px;padding:0 12px;font:16px system-ui,sans-serif;border:3px solid var(--line);border-radius:12px}
+.savebtn{min-height:44px;padding:0 18px;border:3px solid var(--line);border-radius:22px;background:#ff8fab;color:#111;font:700 16px system-ui,sans-serif;cursor:pointer}
+.savemsg{flex-basis:100%;margin:0;font-weight:600;min-height:22px}
+.savedbox{margin-top:24px}
+.savedgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.savedc{border:3px solid var(--line);border-radius:14px;background:#fff;padding:8px;text-align:center}
+.savedc .pv{height:110px;display:flex;align-items:center;justify-content:center}
+.savedc .pv svg{max-width:100%;max-height:110px}
+.savedc b{display:block;font-size:15px;margin:4px 0;overflow-wrap:anywhere}
+.savedc button{min-height:36px;padding:0 12px;border:2px solid var(--line);border-radius:18px;background:#fff;font:600 13px system-ui,sans-serif;cursor:pointer}
+.savedc button.sure{background:#e63946;color:#fff}
+@media(max-width:820px){.storymaker{grid-template-columns:1fr}.cpage{width:100%}}
 @media(max-width:820px){.maker{grid-template-columns:1fr}.preview{position:static}.preview svg{max-height:46vh}}
 @media(prefers-reduced-motion:reduce){.opt{transition:none}.opt:hover{transform:none}}
 @media(max-width:760px){.options.three{grid-template-columns:1fr}}
@@ -85,11 +134,11 @@ h1{font:400 clamp(44px,7vw,64px)/1.05 Chewy,"Comic Sans MS",cursive;letter-spaci
  <h1 class="brand"><svg viewBox="1 1 22 22" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="5" fill="#FCDDE7"/><path d="M17.2 8.4Q21.8 8.6 21.2 14.6Q20.8 18.2 18.6 19.4Q20 15.6 17.4 12.6Z" fill="#4A2C17" stroke="#3D2B1F" stroke-width=".8" stroke-linejoin="round"/><path d="M16.6 8.6L18.2 7.8L18.6 9.6L17.1 10.1Z" fill="#FF5FA2" stroke="#3D2B1F" stroke-width=".6" stroke-linejoin="round"/><circle cx="12" cy="13.4" r="6.6" fill="#F1C27D" stroke="#3D2B1F" stroke-width=".9"/><path d="M5.5 13Q5.2 6.2 12 6.3Q18.8 6.2 18.5 13Q16.8 9.6 12 10Q7.2 9.6 5.5 13Z" fill="#4A2C17" stroke="#3D2B1F" stroke-width=".9" stroke-linejoin="round"/><circle cx="9.6" cy="13.8" r="1.1" fill="#fff"/><circle cx="14.4" cy="13.8" r="1.1" fill="#fff"/><circle cx="9.7" cy="13.9" r=".6" fill="#3D2B1F"/><circle cx="14.5" cy="13.9" r=".6" fill="#3D2B1F"/><g fill="none" stroke="#3D2B1F" stroke-width=".75"><circle cx="9.6" cy="13.8" r="2"/><circle cx="14.4" cy="13.8" r="2"/><path d="M11.6 13.7h0.8M7.6 13.4L5.8 13M16.4 13.4L18.2 13"/></g><circle cx="8" cy="16.3" r=".9" fill="#FF8FAB" opacity=".5"/><circle cx="16" cy="16.3" r=".9" fill="#FF8FAB" opacity=".5"/><path d="M10.2 16.8Q12 18.2 13.8 16.8" fill="none" stroke="#3D2B1F" stroke-width=".8" stroke-linecap="round"/></svg>Comic Creator</h1>
  <p class="intro">What do you want to make today?</p>
  <div class="options">
-  <button class="opt" data-msg="Making a new story is coming soon.">
+  <a class="opt" href="#story" style="text-decoration:none">
    <svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="6" width="40" height="44" rx="4"/><path d="M8 24h40M28 24v26"/></svg>
    <b>Create a new story</b>
    <span>Start a brand new comic.</span>
-  </button>
+  </a>
   <a class="opt" href="#characters" style="text-decoration:none">
    <svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="28" cy="16" r="9"/><path d="M14 50c0-9 6-16 14-16s14 7 14 16"/><path d="M44 8v10M39 13h10"/></svg>
    <b>Create characters for a story</b>
@@ -97,6 +146,55 @@ h1{font:400 clamp(44px,7vw,64px)/1.05 Chewy,"Comic Sans MS",cursive;letter-spaci
   </a>
  </div>
  <p class="note" role="status"></p>
+</main>
+
+<main id="story" hidden>
+ <a class="back" href="#home">← Back</a><br>
+ <div class="head">
+  <h1>Make a story</h1>
+  <p class="intro">Give your comic a name, then choose how your page looks.</p>
+ </div>
+ <div class="storymaker">
+  <div class="pagewrap"><div class="cpage" id="cpage">
+   <div class="ctitle"><span id="ctName" class="ph">Your story title</span><small id="ctBy" class="ph">by you</small></div>
+   <div class="cgrid" id="cgrid"></div>
+  </div></div>
+  <div class="side">
+  <div class="card ctrl boxedit" id="boxEdit" hidden>
+   <div class="behead"><h2 id="beTitle">Box 1</h2><button class="chip" type="button" id="beDone">Done</button></div>
+   <div id="objTools" class="objtools" hidden>
+    <h3>Selected thing</h3>
+    <div class="chips">
+     <button class="chip" type="button" data-t="big">Bigger</button>
+     <button class="chip" type="button" data-t="small">Smaller</button>
+     <button class="chip" type="button" data-t="flip">Flip</button>
+     <button class="chip" type="button" data-t="front">To front</button>
+     <button class="chip" type="button" data-t="del">Remove</button>
+    </div>
+   </div>
+   <p class="hint" style="margin-top:12px">Drag things in the box to move them.</p>
+   <h3>Background</h3>
+   <div class="thumbs" id="beBgs"></div>
+   <h3>Add a character</h3>
+   <div class="thumbs" id="beChars"></div>
+   <p class="hint" id="beNoChars">No saved characters yet. <a href="#characters">Make a character</a>, then press "Save character".</p>
+   <h3>Add an item</h3>
+   <div class="thumbs" id="beItems"></div>
+  </div>
+  <div class="card ctrl">
+   <h2>Story title</h2>
+   <input type="text" id="stTitle" maxlength="40" placeholder="The Great Cake Escape" autocomplete="off">
+   <h2>Written by</h2>
+   <input type="text" id="stBy" maxlength="30" placeholder="Your name" autocomplete="off">
+   <h2>Page layout</h2>
+   <div class="lays" id="stLays"></div>
+   <button class="chip mix" id="stMix" type="button">Mix it up!</button>
+   <h2>Page shape</h2>
+   <div class="chips" id="stShape"></div>
+   <p class="hint" id="stNote" style="margin-top:16px">Click a box on your page to add a background, characters and items.</p>
+  </div>
+  </div>
+ </div>
 </main>
 
 <main id="characters" hidden>
@@ -116,13 +214,403 @@ h1{font:400 clamp(44px,7vw,64px)/1.05 Chewy,"Comic Sans MS",cursive;letter-spaci
    <b>Humans</b>
    <span>Heroes, villains, friends and family.</span>
   </a>
-  <button class="opt" data-msg="Animals are coming soon.">
+  <a class="opt" href="#animals" style="text-decoration:none">
    <svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="28" cy="38" rx="11" ry="9"/><circle cx="14" cy="24" r="5"/><circle cx="23" cy="15" r="5"/><circle cx="33" cy="15" r="5"/><circle cx="42" cy="24" r="5"/></svg>
    <b>Animals</b>
    <span>Cats, dogs, bears, birds and more.</span>
-  </button>
+  </a>
+ </div>
+ <div class="card savedbox" id="savedBox">
+  <h2>Your saved characters</h2>
+  <p class="hint" id="savedEmpty">You haven't saved any characters yet. Make one, then press "Save character".</p>
+  <div class="savedgrid" id="savedGrid"></div>
  </div>
  <p class="note" role="status"></p>
+</main>
+
+<main id="animals" hidden>
+ <a class="back" href="#characters">← Back</a><br>
+ <div class="head">
+  <h1>Animals</h1>
+  <p class="intro">Which animal do you want to make?</p>
+ </div>
+ <div class="options three">
+  <a class="opt" href="#panda" style="text-decoration:none">
+   <svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="15" cy="15" r="7" fill="currentColor"/><circle cx="41" cy="15" r="7" fill="currentColor"/><circle cx="28" cy="31" r="17"/><ellipse cx="21" cy="29" rx="5" ry="6" fill="currentColor" transform="rotate(-20 21 29)"/><ellipse cx="35" cy="29" rx="5" ry="6" fill="currentColor" transform="rotate(20 35 29)"/><circle cx="28" cy="38" r="2" fill="currentColor"/></svg>
+   <b>Panda</b>
+   <span>Black and white and loves bamboo.</span>
+  </a>
+  <a class="opt" href="#cat" style="text-decoration:none">
+   <svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="28" cy="32" r="15"/><path d="M15 25 L14 9 L25 18 M41 25 L42 9 L31 18"/><path d="M22 30 v2 M34 30 v2 M25 38 Q28 41 31 38"/><path d="M4 33 L16 35 M4 40 L16 38 M52 33 L40 35 M52 40 L40 38"/></svg>
+   <b>Cat</b>
+   <span>Purrs, whiskers and a swishy tail.</span>
+  </a>
+  <a class="opt" href="#dog" style="text-decoration:none">
+   <svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="28" cy="30" r="15"/><path d="M15 22 Q4 22 8 40 Q14 38 16 30 M41 22 Q52 22 48 40 Q42 38 40 30"/><path d="M23 28 v2 M33 28 v2"/><ellipse cx="28" cy="37" rx="4" ry="3" fill="currentColor"/><path d="M28 40 v4"/></svg>
+   <b>Dog</b>
+   <span>Floppy ears and a waggy tail.</span>
+  </a>
+  <a class="opt" href="#bunny" style="text-decoration:none">
+   <svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="28" cy="38" r="13"/><path d="M21 27 Q14 4 21 4 Q27 6 25 26 M35 27 Q42 4 35 4 Q29 6 31 26"/><path d="M24 36 v2 M32 36 v2 M26 43 Q28 45 30 43"/></svg>
+   <b>Bunny</b>
+   <span>Long ears and a fluffy tail.</span>
+  </a>
+  <a class="opt" href="#bear" style="text-decoration:none">
+   <svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="16" r="7"/><circle cx="40" cy="16" r="7"/><circle cx="28" cy="31" r="17"/><ellipse cx="28" cy="38" rx="8" ry="6"/><path d="M22 28 v2 M34 28 v2"/><circle cx="28" cy="35" r="2" fill="currentColor"/></svg>
+   <b>Bear</b>
+   <span>Big, cuddly and loves honey.</span>
+  </a>
+  <a class="opt" href="#fox" style="text-decoration:none">
+   <svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 8 L20 22 L36 22 L46 8 L44 28 L28 48 L12 28Z"/><path d="M22 30 v2 M34 30 v2"/><circle cx="28" cy="42" r="2" fill="currentColor"/></svg>
+   <b>Fox</b>
+   <span>Clever, orange and bushy-tailed.</span>
+  </a>
+  <a class="opt" href="#horse" style="text-decoration:none">
+   <svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 52 L20 34 Q20 18 32 16 L42 20 Q48 24 44 30 L36 30 L34 40 L30 52"/><circle cx="36" cy="23" r="1.5" fill="currentColor"/><path d="M30 16 L34 8 M28 16 Q20 20 22 28 M24 24 Q16 28 18 36"/></svg>
+   <b>Horse</b>
+   <span>Gallops fast with a flowing mane.</span>
+  </a>
+  <a class="opt" href="#owl" style="text-decoration:none">
+   <svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18 L12 6 L22 14 Q28 12 34 14 L44 6 L42 18 Q48 34 42 46 Q28 54 14 46 Q8 34 14 18Z"/><circle cx="21" cy="24" r="6"/><circle cx="35" cy="24" r="6"/><path d="M26 30 L28 34 L30 30Z" fill="currentColor"/></svg>
+   <b>Owl</b>
+   <span>Wise, with big round eyes.</span>
+  </a>
+  <a class="opt" href="#fish" style="text-decoration:none">
+   <svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 28 Q24 10 40 28 Q24 46 8 28Z"/><path d="M40 28 L52 18 L50 28 L52 38Z"/><circle cx="17" cy="26" r="2" fill="currentColor"/><path d="M26 20 Q30 28 26 36"/></svg>
+   <b>Fish</b>
+   <span>Swims and blows bubbles.</span>
+  </a>
+ </div>
+ <p class="note" role="status"></p>
+</main>
+
+<main id="panda" hidden>
+ <a class="back" href="#animals">← Back</a><br>
+ <div class="head">
+  <h1>Make a panda</h1>
+  <p class="intro">Choose its colours, face and fun extras.</p>
+ </div>
+ <div class="maker">
+  <div class="card preview"><div id="papic"></div></div>
+  <div class="card ctrl">
+   <h2>Fur colour</h2>
+   <div class="sw" id="paFur"></div>
+   <h2>Patch colour</h2>
+   <div class="sw" id="paPatch"></div>
+   <h2>Eyes</h2>
+   <div class="chips" id="paEyes"></div>
+   <div id="paEyeColBox">
+    <h3>Eye colour</h3>
+    <div class="sw small" id="paEyeCol"></div>
+   </div>
+   <h2>Mouth</h2>
+   <div class="chips" id="paMouth"></div>
+   <h2>On its head</h2>
+   <div class="chips" id="paHead"></div>
+   <h2>Holding</h2>
+   <div class="chips" id="paHold"></div>
+   <div id="paXColBox" hidden>
+    <h3>Extras colour</h3>
+    <div class="sw small" id="paXCol"></div>
+   </div>
+  </div>
+ </div>
+</main>
+
+<main id="cat" hidden>
+ <a class="back" href="#animals">← Back</a><br>
+ <div class="head">
+  <h1>Make a cat</h1>
+  <p class="intro">Choose its colours, face and fun extras.</p>
+ </div>
+ <div class="maker">
+  <div class="card preview"><div id="cat-pic"></div></div>
+  <div class="card ctrl">
+   <h2>Fur colour</h2>
+   <div class="sw" id="cat-fur"></div>
+   <h2>Tummy and face colour</h2>
+   <div class="sw" id="cat-sec"></div>
+   <h2>Eyes</h2>
+   <div class="chips" id="cat-eyes"></div>
+   <div id="cat-eyecolbox">
+    <h3>Eye colour</h3>
+    <div class="sw small" id="cat-eyecol"></div>
+   </div>
+   <div>
+    <h2>Mouth</h2>
+    <div class="chips" id="cat-mouth"></div>
+   </div>
+   <h2>On its head</h2>
+   <div class="chips" id="cat-head"></div>
+   <div>
+    <h2>Holding</h2>
+    <div class="chips" id="cat-hold"></div>
+   </div>
+   <div id="cat-xcolbox" hidden>
+    <h3>Extras colour</h3>
+    <div class="sw small" id="cat-xcol"></div>
+   </div>
+  </div>
+ </div>
+</main>
+
+<main id="dog" hidden>
+ <a class="back" href="#animals">← Back</a><br>
+ <div class="head">
+  <h1>Make a dog</h1>
+  <p class="intro">Choose its colours, face and fun extras.</p>
+ </div>
+ <div class="maker">
+  <div class="card preview"><div id="dog-pic"></div></div>
+  <div class="card ctrl">
+   <h2>Fur colour</h2>
+   <div class="sw" id="dog-fur"></div>
+   <h2>Ears and spot colour</h2>
+   <div class="sw" id="dog-sec"></div>
+   <h2>Eyes</h2>
+   <div class="chips" id="dog-eyes"></div>
+   <div id="dog-eyecolbox">
+    <h3>Eye colour</h3>
+    <div class="sw small" id="dog-eyecol"></div>
+   </div>
+   <div>
+    <h2>Mouth</h2>
+    <div class="chips" id="dog-mouth"></div>
+   </div>
+   <h2>On its head</h2>
+   <div class="chips" id="dog-head"></div>
+   <div>
+    <h2>Holding</h2>
+    <div class="chips" id="dog-hold"></div>
+   </div>
+   <div id="dog-xcolbox" hidden>
+    <h3>Extras colour</h3>
+    <div class="sw small" id="dog-xcol"></div>
+   </div>
+  </div>
+ </div>
+</main>
+
+<main id="bunny" hidden>
+ <a class="back" href="#animals">← Back</a><br>
+ <div class="head">
+  <h1>Make a bunny</h1>
+  <p class="intro">Choose its colours, face and fun extras.</p>
+ </div>
+ <div class="maker">
+  <div class="card preview"><div id="bunny-pic"></div></div>
+  <div class="card ctrl">
+   <h2>Fur colour</h2>
+   <div class="sw" id="bunny-fur"></div>
+   <h2>Inner ear colour</h2>
+   <div class="sw" id="bunny-sec"></div>
+   <h2>Eyes</h2>
+   <div class="chips" id="bunny-eyes"></div>
+   <div id="bunny-eyecolbox">
+    <h3>Eye colour</h3>
+    <div class="sw small" id="bunny-eyecol"></div>
+   </div>
+   <div>
+    <h2>Mouth</h2>
+    <div class="chips" id="bunny-mouth"></div>
+   </div>
+   <h2>On its head</h2>
+   <div class="chips" id="bunny-head"></div>
+   <div>
+    <h2>Holding</h2>
+    <div class="chips" id="bunny-hold"></div>
+   </div>
+   <div id="bunny-xcolbox" hidden>
+    <h3>Extras colour</h3>
+    <div class="sw small" id="bunny-xcol"></div>
+   </div>
+  </div>
+ </div>
+</main>
+
+<main id="bear" hidden>
+ <a class="back" href="#animals">← Back</a><br>
+ <div class="head">
+  <h1>Make a bear</h1>
+  <p class="intro">Choose its colours, face and fun extras.</p>
+ </div>
+ <div class="maker">
+  <div class="card preview"><div id="bear-pic"></div></div>
+  <div class="card ctrl">
+   <h2>Fur colour</h2>
+   <div class="sw" id="bear-fur"></div>
+   <h2>Face and tummy colour</h2>
+   <div class="sw" id="bear-sec"></div>
+   <h2>Eyes</h2>
+   <div class="chips" id="bear-eyes"></div>
+   <div id="bear-eyecolbox">
+    <h3>Eye colour</h3>
+    <div class="sw small" id="bear-eyecol"></div>
+   </div>
+   <div>
+    <h2>Mouth</h2>
+    <div class="chips" id="bear-mouth"></div>
+   </div>
+   <h2>On its head</h2>
+   <div class="chips" id="bear-head"></div>
+   <div>
+    <h2>Holding</h2>
+    <div class="chips" id="bear-hold"></div>
+   </div>
+   <div id="bear-xcolbox" hidden>
+    <h3>Extras colour</h3>
+    <div class="sw small" id="bear-xcol"></div>
+   </div>
+  </div>
+ </div>
+</main>
+
+<main id="fox" hidden>
+ <a class="back" href="#animals">← Back</a><br>
+ <div class="head">
+  <h1>Make a fox</h1>
+  <p class="intro">Choose its colours, face and fun extras.</p>
+ </div>
+ <div class="maker">
+  <div class="card preview"><div id="fox-pic"></div></div>
+  <div class="card ctrl">
+   <h2>Fur colour</h2>
+   <div class="sw" id="fox-fur"></div>
+   <h2>Face, chest and tail tip colour</h2>
+   <div class="sw" id="fox-sec"></div>
+   <h2>Eyes</h2>
+   <div class="chips" id="fox-eyes"></div>
+   <div id="fox-eyecolbox">
+    <h3>Eye colour</h3>
+    <div class="sw small" id="fox-eyecol"></div>
+   </div>
+   <div>
+    <h2>Mouth</h2>
+    <div class="chips" id="fox-mouth"></div>
+   </div>
+   <h2>On its head</h2>
+   <div class="chips" id="fox-head"></div>
+   <div>
+    <h2>Holding</h2>
+    <div class="chips" id="fox-hold"></div>
+   </div>
+   <div id="fox-xcolbox" hidden>
+    <h3>Extras colour</h3>
+    <div class="sw small" id="fox-xcol"></div>
+   </div>
+  </div>
+ </div>
+</main>
+
+<main id="horse" hidden>
+ <a class="back" href="#animals">← Back</a><br>
+ <div class="head">
+  <h1>Make a horse</h1>
+  <p class="intro">Choose its colours, face and fun extras.</p>
+ </div>
+ <div class="maker">
+  <div class="card preview"><div id="horse-pic"></div></div>
+  <div class="card ctrl">
+   <h2>Fur colour</h2>
+   <div class="sw" id="horse-fur"></div>
+   <h2>Mane and tail colour</h2>
+   <div class="sw" id="horse-sec"></div>
+   <h2>Eyes</h2>
+   <div class="chips" id="horse-eyes"></div>
+   <div id="horse-eyecolbox">
+    <h3>Eye colour</h3>
+    <div class="sw small" id="horse-eyecol"></div>
+   </div>
+   <div>
+    <h2>Mouth</h2>
+    <div class="chips" id="horse-mouth"></div>
+   </div>
+   <h2>On its head</h2>
+   <div class="chips" id="horse-head"></div>
+   <div>
+    <h2>Holding</h2>
+    <div class="chips" id="horse-hold"></div>
+   </div>
+   <div id="horse-xcolbox" hidden>
+    <h3>Extras colour</h3>
+    <div class="sw small" id="horse-xcol"></div>
+   </div>
+  </div>
+ </div>
+</main>
+
+<main id="owl" hidden>
+ <a class="back" href="#animals">← Back</a><br>
+ <div class="head">
+  <h1>Make an owl</h1>
+  <p class="intro">Choose its colours, face and fun extras.</p>
+ </div>
+ <div class="maker">
+  <div class="card preview"><div id="owl-pic"></div></div>
+  <div class="card ctrl">
+   <h2>Feather colour</h2>
+   <div class="sw" id="owl-fur"></div>
+   <h2>Face and tummy colour</h2>
+   <div class="sw" id="owl-sec"></div>
+   <h2>Eyes</h2>
+   <div class="chips" id="owl-eyes"></div>
+   <div id="owl-eyecolbox">
+    <h3>Eye colour</h3>
+    <div class="sw small" id="owl-eyecol"></div>
+   </div>
+   <div hidden>
+    <h2>Mouth</h2>
+    <div class="chips" id="owl-mouth"></div>
+   </div>
+   <h2>On its head</h2>
+   <div class="chips" id="owl-head"></div>
+   <div>
+    <h2>Holding</h2>
+    <div class="chips" id="owl-hold"></div>
+   </div>
+   <div id="owl-xcolbox" hidden>
+    <h3>Extras colour</h3>
+    <div class="sw small" id="owl-xcol"></div>
+   </div>
+  </div>
+ </div>
+</main>
+
+<main id="fish" hidden>
+ <a class="back" href="#animals">← Back</a><br>
+ <div class="head">
+  <h1>Make a fish</h1>
+  <p class="intro">Choose its colours, face and fun extras.</p>
+ </div>
+ <div class="maker">
+  <div class="card preview"><div id="fish-pic"></div></div>
+  <div class="card ctrl">
+   <h2>Scale colour</h2>
+   <div class="sw" id="fish-fur"></div>
+   <h2>Fins and stripes colour</h2>
+   <div class="sw" id="fish-sec"></div>
+   <h2>Eyes</h2>
+   <div class="chips" id="fish-eyes"></div>
+   <div id="fish-eyecolbox">
+    <h3>Eye colour</h3>
+    <div class="sw small" id="fish-eyecol"></div>
+   </div>
+   <div>
+    <h2>Mouth</h2>
+    <div class="chips" id="fish-mouth"></div>
+   </div>
+   <h2>On its head</h2>
+   <div class="chips" id="fish-head"></div>
+   <div hidden>
+    <h2>Holding</h2>
+    <div class="chips" id="fish-hold"></div>
+   </div>
+   <div id="fish-xcolbox" hidden>
+    <h3>Extras colour</h3>
+    <div class="sw small" id="fish-xcol"></div>
+   </div>
+  </div>
+ </div>
 </main>
 
 <main id="mythical" hidden>
@@ -142,16 +630,16 @@ h1{font:400 clamp(44px,7vw,64px)/1.05 Chewy,"Comic Sans MS",cursive;letter-spaci
    <b>Dragon</b>
    <span>Wings, scales and fiery breath.</span>
   </a>
-  <button class="opt" data-msg="Phoenixes are coming soon.">
+  <a class="opt" href="#phoenix" style="text-decoration:none">
    <svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M28 50 Q20 40 24 28 Q14 26 6 12 Q20 14 26 22 Q26 12 28 6 Q30 12 30 22 Q36 14 50 12 Q42 26 32 28 Q36 40 28 50Z"/><path d="M28 50 Q24 44 28 40 Q32 44 28 50"/></svg>
    <b>Phoenix</b>
    <span>A bird of fire that rises again.</span>
-  </button>
-  <button class="opt" data-msg="Monsters are coming soon.">
+  </a>
+  <a class="opt" href="#monster" style="text-decoration:none">
    <svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 50 Q8 20 28 14 Q48 20 44 50 L38 45 L33 50 L28 45 L23 50 L18 45Z"/><circle cx="28" cy="28" r="7"/><circle cx="28" cy="28" r="2.5" fill="currentColor"/><path d="M18 18 L14 8 M38 18 L42 8"/></svg>
    <b>Monster</b>
    <span>Spooky, silly or somewhere in between.</span>
-  </button>
+  </a>
  </div>
  <p class="note" role="status"></p>
 </main>
@@ -228,6 +716,68 @@ h1{font:400 clamp(44px,7vw,64px)/1.05 Chewy,"Comic Sans MS",cursive;letter-spaci
  </div>
 </main>
 
+<main id="monster" hidden>
+ <a class="back" href="#mythical">← Back</a><br>
+ <div class="head">
+  <h1>Make a monster</h1>
+  <p class="intro">Spooky, silly or somewhere in between. You decide.</p>
+ </div>
+ <div class="maker">
+  <div class="card preview"><div id="mpic"></div></div>
+  <div class="card ctrl">
+   <h2>Body colour</h2>
+   <div class="sw" id="mBody"></div>
+   <h2>Body shape</h2>
+   <div class="chips" id="mShape"></div>
+   <h2>Eyes</h2>
+   <div class="chips" id="mEyes"></div>
+   <h3>Eye colour</h3>
+   <div class="sw small" id="mEyeCol"></div>
+   <h2>Mouth</h2>
+   <div class="chips" id="mMouth"></div>
+   <h2>On top</h2>
+   <div class="chips" id="mTop"></div>
+   <div id="mTopColBox" hidden>
+    <h3>On top colour</h3>
+    <div class="sw small" id="mTopCol"></div>
+   </div>
+   <h2>Pattern</h2>
+   <div class="chips" id="mPat"></div>
+  </div>
+ </div>
+</main>
+
+<main id="phoenix" hidden>
+ <a class="back" href="#mythical">← Back</a><br>
+ <div class="head">
+  <h1>Make a phoenix</h1>
+  <p class="intro">A bird of fire. Pick its colours, wings, tail and glow.</p>
+ </div>
+ <div class="maker">
+  <div class="card preview"><div id="ppic"></div></div>
+  <div class="card ctrl">
+   <h2>Feather colour</h2>
+   <div class="sw" id="pBody"></div>
+   <h2>Feather tip colour</h2>
+   <div class="sw" id="pTip"></div>
+   <h2>Wings</h2>
+   <div class="chips" id="pWings"></div>
+   <h2>Tail</h2>
+   <div class="chips" id="pTail"></div>
+   <h2>Crest</h2>
+   <div class="chips" id="pCrest"></div>
+   <h2>Eyes</h2>
+   <div class="chips" id="pEyes"></div>
+   <div id="pEyeColBox">
+    <h3>Eye colour</h3>
+    <div class="sw small" id="pEyeCol"></div>
+   </div>
+   <h2>Glow</h2>
+   <div class="chips" id="pGlow"></div>
+  </div>
+ </div>
+</main>
+
 <main id="human" hidden>
  <a class="back" href="#characters">← Back</a><br>
  <div class="head">
@@ -248,10 +798,16 @@ h1{font:400 clamp(44px,7vw,64px)/1.05 Chewy,"Comic Sans MS",cursive;letter-spaci
    <div class="sw" id="skinSw"></div>
    <h2>Hair style</h2>
    <div class="chips" id="hairCh"></div>
+   <h3>Fringe</h3>
+   <div class="chips" id="fringeCh"></div>
    <h2>Hair colour</h2>
    <div class="sw" id="hairSw"></div>
+   <h2>Eye style</h2>
+   <div class="chips" id="eyeStyle"></div>
+   <div id="eyeColBox">
    <h2>Eye colour</h2>
    <div class="sw" id="eyeSw"></div>
+   </div>
    <h2>Tops</h2>
    <div class="chips" id="topCh"></div>
    <h3>Top colour</h3>
@@ -271,11 +827,12 @@ h1{font:400 clamp(44px,7vw,64px)/1.05 Chewy,"Comic Sans MS",cursive;letter-spaci
 <script>
 {
 const $=id=>document.getElementById(id);
+let PLAIN=false;
 document.querySelectorAll('button.opt').forEach(b=>b.addEventListener('click',()=>{
  b.closest('main').querySelector('.note').textContent=b.dataset.msg}));
 
 /* ---------- screens ---------- */
-const SCREENS=['home','characters','mythical','unicorn','dragon','human'];
+const SCREENS=['home','story','characters','mythical','animals','panda','cat','dog','bunny','bear','fox','horse','owl','fish','unicorn','dragon','monster','phoenix','human'];
 function show(){
  const h=location.hash.slice(1);
  const cur=SCREENS.includes(h)?h:'home';
@@ -283,6 +840,7 @@ function show(){
  document.body.classList.add('waves');
  document.querySelectorAll('.note').forEach(n=>n.textContent='');
  window.scrollTo(0,0);
+ onScreen(cur);
 }
 window.addEventListener('hashchange',show);
 document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
@@ -325,11 +883,24 @@ function hairBack(c){
  switch(H.hair){
   case HB.long:return `<path d="M70 92 Q68 40 120 40 Q172 40 170 92 L178 212 L62 212Z" ${f}/>`;
   case HB.pony:return `<path d="M150 62 Q214 72 198 186 Q190 142 158 112Z" ${f}/>`;
-  case HB.curly:return `<circle cx="120" cy="86" r="66" ${f}/>`;
+  case HB.curly:{const pts=[];for(let k=0;k<=12;k++){const an=Math.PI*(0.92+k*0.097);pts.push([120+60*Math.cos(an),92+60*Math.sin(an)])}
+   const lo=[[64,128],[176,128],[70,150],[170,150]];
+   return merge(`<circle cx="120" cy="92" r="58" fill="${c}"/>`+pts.concat(lo).map(([x,y])=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="17" fill="${c}"/>`).join(''))+
+    `<g fill="none" stroke="${shade(c,-.35)}" stroke-width="2.5" stroke-linecap="round">`+pts.concat(lo).filter((_,i)=>i%2===0).map(([x,y])=>`<path d="M${(x-5).toFixed(1)} ${y.toFixed(1)} a5 5 0 1 1 5 5"/>`).join('')+`</g>`;}
   case HB.bob:return `<path d="M66 96 Q64 38 120 38 Q176 38 174 96 L174 142 L66 142Z" ${f}/>`;
   case HB.medium:return `<path d="M68 96 Q66 40 120 40 Q174 40 172 96 L172 120 L68 120Z" ${f}/>`;
   case HB.buns:return `<circle cx="78" cy="52" r="21" ${f}/><circle cx="162" cy="52" r="21" ${f}/>`;
  }return '';
+}
+function fringe(c){
+ if(!H.fringe||H.hair===HB.bald)return '';
+ const f=`fill="${c}" ${S}`;
+ const d=['',
+  'M74 86 Q72 44 120 44 Q168 44 166 86 L156 81 L146 86 L136 81 L126 86 L116 81 L106 86 L96 81 L86 86Z',
+  'M72 90 Q70 44 124 44 Q168 46 168 78 Q142 60 104 80 Q86 90 72 90Z',
+  'M72 94 Q70 46 118 46 Q110 62 98 74 Q86 86 72 94Z M168 94 Q170 46 122 46 Q130 62 142 74 Q154 86 168 94Z',
+  'M74 82 Q74 46 120 46 Q166 46 166 82 L158 72 L152 86 L144 70 L136 86 L128 70 L120 86 L112 70 L104 86 L96 70 L88 86 L82 72Z'][H.fringe];
+ return `<path d="${d}" ${f}/>`;
 }
 function hairFront(c){
  const f=`fill="${c}" ${S}`;
@@ -338,7 +909,9 @@ function hairFront(c){
   case HB.short:case HB.pony:case HB.buns:return short;
   case HB.medium:return `<path d="M68 118 Q62 42 120 42 Q178 42 172 118 L160 118 Q160 84 150 76 Q120 64 90 76 Q80 84 80 118Z" ${f}/>`;
   case HB.long:return `<path d="M74 92 Q78 48 120 47 Q162 48 166 92 Q140 64 120 70 Q100 64 74 92Z" ${f}/>`;
-  case HB.curly:return `<path d="M74 90 Q80 40 120 40 Q160 40 166 90 Q120 62 74 90Z" ${f}/>`;
+  case HB.curly:{const fr=[[80,74],[92,60],[107,52],[123,50],[139,53],[153,61],[163,74]];
+   return merge(fr.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="12" fill="${c}"/>`).join(''))+
+    `<g fill="none" stroke="${shade(c,-.35)}" stroke-width="2.2" stroke-linecap="round">`+fr.map(([x,y])=>`<path d="M${x-4} ${y} a4 4 0 1 1 4 4"/>`).join('')+`</g>`;}
   case HB.spiky:return `<path d="M72 92 L74 52 L88 64 L94 30 L108 56 L120 22 L132 56 L146 30 L152 64 L166 52 L168 92 Q144 70 120 74 Q96 70 72 92Z" ${f}/>`;
   case HB.bob:return `<path d="M72 84 Q74 44 120 44 Q166 44 168 84Z" ${f}/>`;
  }return '';
@@ -390,7 +963,20 @@ function top(){
  }
 }
 function face(){
- const e=x=>`<ellipse cx="${x}" cy="98" rx="10" ry="11" fill="#fff" ${S}/><circle cx="${x}" cy="99" r="6.5" fill="${H.eye}"/><circle cx="${x}" cy="99" r="3" fill="#111"/><circle cx="${x+2.5}" cy="96" r="1.8" fill="#fff"/>`;
+ const L=`stroke="${O}" stroke-linecap="round" fill="none"`;
+ const round=x=>`<ellipse cx="${x}" cy="98" rx="10" ry="11" fill="#fff" ${S}/><circle cx="${x}" cy="99" r="6.5" fill="${H.eye}"/><circle cx="${x}" cy="99" r="3" fill="#111"/><circle cx="${x+2.5}" cy="96" r="1.8" fill="#fff"/>`;
+ const lash=(x,side)=>`<path d="M${x+side*6} 89 l${side*4} -6 M${x+side*9} 93 l${side*6} -4 M${x+side*10} 98 l${side*6} -1" ${L} stroke-width="2.5"/>`;
+ const closed=(x,side)=>`<path d="M${x-9} 98 Q${x} 105 ${x+9} 98" ${L} stroke-width="3"/><path d="M${x-5} 102 l-2 4 M${x} 103 v4 M${x+5} 102 l2 4" ${L} stroke-width="2"/>`;
+ const happy=x=>`<path d="M${x-9} 101 Q${x} 90 ${x+9} 101" ${L} stroke-width="3.5"/>`;
+ const sparkly=x=>`<ellipse cx="${x}" cy="98" rx="11.5" ry="12.5" fill="#fff" ${S}/><circle cx="${x}" cy="99" r="8.5" fill="${H.eye}"/><circle cx="${x}" cy="100" r="4" fill="#111"/><circle cx="${x+3.5}" cy="95" r="2.8" fill="#fff"/><circle cx="${x-3}" cy="103" r="1.5" fill="#fff"/>`;
+ const e=x=>{const side=x<120?-1:1;switch(H.eyeS||0){
+  case 1:return round(x)+lash(x,side);
+  case 2:return sparkly(x)+lash(x,side);
+  case 3:return closed(x,side);
+  case 4:return happy(x);
+  case 5:return side<0?round(x):happy(x);
+  case 6:return `<circle cx="${x}" cy="99" r="4.5" fill="#111"/><circle cx="${x+1.5}" cy="97.5" r="1.4" fill="#fff"/>`;
+  default:return round(x);}};
  const brow=H.hair===HB.bald?O:H.hairC;
  return e(102)+e(138)+
   `<path d="M92 82 Q102 76 112 82 M128 82 Q138 76 148 82" fill="none" stroke="${brow}" stroke-width="4" stroke-linecap="round"/>
@@ -402,13 +988,14 @@ function glasses(){
  const g=ac('Glasses'),both=f=>f(102,-1)+f(138,1);let lens;
  switch(H.glasses){
   case 0:lens=both(x=>`<circle cx="${x}" cy="98" r="15"/>`);break;
-  case 1:lens=both(x=>`<path d="M${x-16} 89 H${x+16} C${x+16} 104 ${x+9} 110 ${x} 110 C${x-9} 110 ${x-16} 104 ${x-16} 89Z"/>`);break;
+  case 1:lens=[100,140].map(x=>`<path d="M${x-19} 91 Q${x-19} 88 ${x-16} 88 H${x+16} Q${x+19} 88 ${x+19} 91 C${x+19} 104 ${x+11} 110 ${x} 110 C${x-11} 110 ${x-19} 104 ${x-19} 91Z"/>`).join('');break;
   case 2:lens=both(x=>`<rect x="${x-16}" y="86" width="32" height="24" rx="3"/>`);break;
   case 3:lens=both((x,k)=>`<path d="M${x-15*k} 90 Q${x} 84 ${x+14*k} 91 L${x+12*k} 106 Q${x} 112 ${x-11*k} 106 L${x-18*k} 84Z"/>`);break;
   case 4:lens=both(x=>`<path d="M${x} 112 C${x-22} 98 ${x-14} 80 ${x} 92 C${x+14} 80 ${x+22} 98 ${x} 112Z"/>`);break;
   case 5:lens=both(x=>{const pts=[];for(let i=0;i<10;i++){const r=i%2?8:18,a=Math.PI/5*i-Math.PI/2;pts.push((x+r*Math.cos(a)).toFixed(1)+','+(98+r*Math.sin(a)).toFixed(1))}return `<polygon points="${pts.join(' ')}"/>`});break;
  }
- return `<g fill="none" stroke="${g}" stroke-width="4" stroke-linejoin="round">${lens}<path d="M117 98 h6 M87 96 L74 92 M153 96 L166 92"/></g>`;
+ const arms=H.glasses===1?'M119 92 Q120 89 121 92 M81 92 L72 95 M159 92 L168 95':'M117 98 h6 M87 96 L74 92 M153 96 L166 92';
+ return `<g fill="none" stroke="${g}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${lens}<path d="${arms}"/></g>`;
 }
 const AGES=[['Baby',.5,.95],['Toddler',.62,.9],['Kid',.78,.86],['Teen',.92,.8],['Adult',1.02,.76],['Elderly',.98,.76]];
 function wrinkles(){return `<g fill="none" stroke="${O}" stroke-width="2" stroke-linecap="round" opacity=".55">
@@ -459,7 +1046,7 @@ function draw(){
   head.push(`<clipPath id="hbc"><path d="M0 0 H240 V84 L166 72 Q120 46 74 72 L0 84Z"/></clipPath><g clip-path="url(#hbc)">${hairFront(H.hairC)}</g>`);
   const c=ac('Sports headband');
   head.push(`<path d="M73 72 Q120 46 167 72 L169 86 Q120 60 71 86Z" fill="${c}" ${S}/><path d="M72 79 Q120 53 168 79" fill="none" stroke="#fff" stroke-width="3"/>`);
- }else head.push(hairFront(H.hairC));
+ }else{head.push(hairFront(H.hairC));head.push(fringe(H.hairC))}
  if(has('Glasses'))head.push(glasses());
  if(has('Sunglasses'))head.push(`<g stroke="${O}" stroke-width="4"><rect x="86" y="88" width="30" height="20" rx="8" fill="${ac('Sunglasses')}"/><rect x="124" y="88" width="30" height="20" rx="8" fill="${ac('Sunglasses')}"/><path d="M116 96 h8 M86 94 L74 92 M154 94 L166 92" fill="none"/></g>`);
  if(has('Headphones'))head.push(`<path d="M70 102 Q70 36 120 36 Q170 36 170 102" fill="none" stroke="#333" stroke-width="8"/><rect x="60" y="88" width="18" height="32" rx="7" fill="${ac('Headphones')}" ${S}/><rect x="162" y="88" width="18" height="32" rx="7" fill="${ac('Headphones')}" ${S}/>`);
@@ -511,8 +1098,10 @@ function accExtra(){
 }
 swatches('skinSw',SKIN,'skin','Skin');
 chipRow($('ageCh'),AGES.map(x=>x[0]),i=>H.age===i,i=>H.age=i);
+chipRow($('fringeCh'),['No fringe','Straight','Side swept','Curtain','Wispy'],i=>(H.fringe||0)===i,i=>H.fringe=i);
 chipRow($('hairCh'),HAIR,i=>H.hair===i,i=>H.hair=i);
 swatches('hairSw',HAIRC,'hairC','Hair');
+chipRow($('eyeStyle'),['Round','Eyelashes','Sparkly with lashes','Sleepy','Happy','Wink','Dots'],i=>(H.eyeS||0)===i,i=>{H.eyeS=i;$('eyeColBox').hidden=[3,4,6].includes(i)});
 swatches('eyeSw',EYES,'eye','Eye');
 chipRow($('topCh'),TOPS,i=>H.top===i,i=>{H.top=i;dressNote()});
 swatches('topSw',CLOTH,'topC','Top');
@@ -583,8 +1172,8 @@ function uniDraw(){
   'M150 112 C126 28 58 34 82 86 C58 104 98 126 150 112Z'];
  const wing=(dx,dy,c)=>`<path transform="translate(${dx} ${dy})" d="${WD[U.wings]}" fill="${c}" ${S}/>`;
  const bg=uBg();
- p.push(`<rect x="30" y="0" width="250" height="255" fill="${bg}"/>`);
- if(U.mark){const m=uMotif();p.push(`<g opacity=".45">${UBGPTS.map(([x,y,k])=>`<g transform="translate(${x} ${y}) scale(${k})">${m}</g>`).join('')}</g>`)}
+ if(!PLAIN)p.push(`<rect x="30" y="0" width="250" height="255" fill="${bg}"/>`);
+ if(U.mark&&!PLAIN){const m=uMotif();p.push(`<g opacity=".45">${UBGPTS.map(([x,y,k])=>`<g transform="translate(${x} ${y}) scale(${k})">${m}</g>`).join('')}</g>`)}
  p.push(`<ellipse cx="150" cy="243" rx="105" ry="7" fill="#3d2b1f" opacity=".1"/>`);
  $('upic').closest('.card').style.background=bg;
  if(U.wings)p.push(wing(16,-8,shade(U.wingC,-.12)));
@@ -632,7 +1221,7 @@ const DWD=['',
 function dragonDraw(){
  const b=D.body,far=shade(b,-.15),p=[];
  const bg=bgFor(D.body);
- p.push(`<rect x="20" y="0" width="300" height="255" fill="${bg}"/>`);
+ if(!PLAIN)p.push(`<rect x="20" y="0" width="300" height="255" fill="${bg}"/>`);
  $('dpic').closest('.card').style.background=bg;
  p.push(`<ellipse cx="160" cy="243" rx="115" ry="7" fill="#3d2b1f" opacity=".1"/>`);
  const wing=(dx,dy,c)=>`<path transform="translate(${dx} ${dy})" d="${DWD[D.wings]}" fill="${c}" ${S}/>`;
@@ -673,6 +1262,485 @@ chipRow($('dWings'),['No wings','Bat wings','Tiny wings','Feathery'],i=>D.wings=
 swatchRow($('dWingCol'),DBODY.concat(['#f4a261']),()=>D.wingC,v=>D.wingC=v,'Wing',dragonDraw);
 chipRow($('dFire'),['No fire','Fire','Ice'],i=>D.fire===i,i=>D.fire=i,dragonDraw);
 dragonDraw();
+
+/* ---------- monster ---------- */
+const M={body:'#7bd389',shape:0,eyes:1,eyeC:'#3a86ff',mouth:1,top:1,topC:'#ffd23f',pat:0};
+const MBODY=['#7bd389','#9b5de5','#3a86ff','#e63946','#ff8c1a','#ffd23f','#ff8fab','#2a9d8f','#2b2b2b','#9aa0a6','#5b3a1e','#ffffff'];
+const MSH=[
+ {n:'Blob',d:'M130 62 C190 62 214 110 210 160 C206 206 180 226 130 226 C80 226 54 206 50 160 C46 110 70 62 130 62Z',top:62,l:52,r:208,ey:122,my:174},
+ {n:'Round',d:'M130 58 A80 80 0 1 1 129.9 58Z',top:58,l:50,r:210,ey:118,my:172},
+ {n:'Tall',d:'M128 36 H132 A46 46 0 0 1 178 82 V200 A26 26 0 0 1 152 226 H108 A26 26 0 0 1 82 200 V82 A46 46 0 0 1 128 36Z',top:36,l:82,r:178,ey:96,my:160},
+ {n:'Square',d:'M72 72 H188 A24 24 0 0 1 212 96 V202 A24 24 0 0 1 188 226 H72 A24 24 0 0 1 48 202 V96 A24 24 0 0 1 72 72Z',top:72,l:48,r:212,ey:120,my:178},
+ {n:'Ghost',d:'M130 50 C180 50 204 90 204 140 V214 L188 202 L172 218 L156 202 L140 218 L124 202 L108 218 L92 202 L76 218 L56 206 V140 C56 90 80 50 130 50Z',top:50,l:56,r:204,ey:110,my:160},
+ {n:'Pear',d:'M130 54 C160 54 170 84 166 110 C210 130 222 220 160 226 H100 C38 220 50 130 94 110 C90 84 100 54 130 54Z',top:54,l:62,r:198,ey:100,my:170},
+ {n:'Egg',d:'M130 44 C178 44 206 120 206 160 C206 204 172 228 130 228 C88 228 54 204 54 160 C54 120 82 44 130 44Z',top:46,l:56,r:204,ey:118,my:172},
+ {n:'Cloud',d:'M70 204 A30 30 0 0 1 56 146 A34 34 0 0 1 96 96 A40 40 0 0 1 164 92 A34 34 0 0 1 206 140 A30 30 0 0 1 192 206 Q130 232 70 204Z',top:76,l:52,r:208,ey:128,my:178},
+ {n:'Triangle',d:'M130 40 Q138 40 144 52 L212 206 Q216 226 196 226 H64 Q44 226 48 206 L116 52 Q122 40 130 40Z',top:82,l:84,r:176,ey:140,my:186},
+ {n:'Bean',d:'M96 60 C140 40 196 60 200 120 C204 170 186 226 130 226 C80 226 60 196 70 160 C76 136 52 120 58 96 C62 76 78 66 96 60Z',top:56,l:66,r:200,ey:112,my:174}];
+function mEye(x,y,r){return `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" ${S}/><circle cx="${x}" cy="${y+r*.12}" r="${r*.6}" fill="${M.eyeC}"/><circle cx="${x}" cy="${y+r*.12}" r="${r*.3}" fill="#111"/><circle cx="${x+r*.25}" cy="${y-r*.2}" r="${r*.18}" fill="#fff"/>`}
+function monsterDraw(){
+ const sh=MSH[M.shape],b=M.body,dk=shade(b,-.2),p=[],cx=130;
+ const bg=bgFor(b);
+ if(!PLAIN)p.push(`<rect width="260" height="260" fill="${bg}"/>`);$('mpic').closest('.card').style.background=bg;
+ p.push(`<ellipse cx="130" cy="246" rx="90" ry="7" fill="#3d2b1f" opacity=".1"/>`);
+ const tc=M.topC,ty=sh.top;
+ // on top (behind body edge)
+ const tops=['',
+  `<path d="M${cx-34} ${ty+14} Q${cx-58} ${ty-14} ${cx-46} ${ty-34} Q${cx-40} ${ty-10} ${cx-18} ${ty+6}Z M${cx+34} ${ty+14} Q${cx+58} ${ty-14} ${cx+46} ${ty-34} Q${cx+40} ${ty-10} ${cx+18} ${ty+6}Z" fill="${tc}" ${S}/>`,
+  `<path d="M${cx-20} ${ty+6} Q${cx-30} ${ty-20} ${cx-38} ${ty-30} M${cx+20} ${ty+6} Q${cx+30} ${ty-20} ${cx+38} ${ty-30}" fill="none" stroke="#3d2b1f" stroke-width="4" stroke-linecap="round"/><circle cx="${cx-38}" cy="${ty-32}" r="8" fill="${tc}" ${S}/><circle cx="${cx+38}" cy="${ty-32}" r="8" fill="${tc}" ${S}/>`,
+  `<path d="M${cx-36} ${ty+12} L${cx-24} ${ty-18} L${cx-12} ${ty+6} L${cx} ${ty-26} L${cx+12} ${ty+6} L${cx+24} ${ty-18} L${cx+36} ${ty+12}Z" fill="${tc}" ${S}/>`,
+  `<path d="M${cx-6} ${ty+8} Q${cx-16} ${ty-22} ${cx+4} ${ty-30} Q${cx-6} ${ty-16} ${cx+12} ${ty-12} Q${cx+8} ${ty} ${cx+8} ${ty+8}Z" fill="${tc}" ${S}/>`];
+ p.push(tops[M.top]);
+ // feet + arms + body merged
+ const ay=sh.my-26;
+ p.push(merge(`<ellipse cx="104" cy="230" rx="22" ry="12" fill="${dk}"/><ellipse cx="156" cy="230" rx="22" ry="12" fill="${dk}"/>`));
+ p.push(merge(cap(sh.l+8,ay,sh.l-22,ay+30,16,b)+`<circle cx="${sh.l-22}" cy="${ay+32}" r="10" fill="${b}"/>`+cap(sh.r-8,ay,sh.r+22,ay+30,16,b)+`<circle cx="${sh.r+22}" cy="${ay+32}" r="10" fill="${b}"/>`));
+ p.push(`<path d="${sh.d}" fill="${b}" ${S}/>`);
+ // pattern
+ if(M.pat){p.push(`<clipPath id="mclip"><path d="${sh.d}"/></clipPath><g clip-path="url(#mclip)" fill="${dk}">`+
+  (M.pat===1?[[0,-30,9],[-50,10,7],[52,-6,8],[-30,60,10],[40,62,7],[-62,-40,6],[66,40,6]].map(([x,y,r])=>`<circle cx="${cx+x}" cy="${sh.ey+30+y}" r="${r}"/>`).join(''):
+   [0,1,2,3,4,5,6,7].map(k=>`<rect x="0" y="${sh.top+12+k*24}" width="260" height="10"/>`).join(''))+`</g><path d="${sh.d}" fill="none" ${S}/>`)}
+ // belly patch
+ // eyes
+ const e=M.eyes,y=sh.ey;
+ p.push([ '',
+  mEye(cx,y,22),
+  mEye(cx-28,y,15)+mEye(cx+28,y,15),
+  mEye(cx-36,y+4,12)+mEye(cx,y-8,13)+mEye(cx+36,y+4,12),
+  mEye(cx-40,y+6,10)+mEye(cx-14,y-10,14)+mEye(cx+18,y-2,9)+mEye(cx+42,y+8,11)+mEye(cx+2,y+18,7)][e]);
+ // mouth
+ const my=sh.my;
+ p.push([
+  `<path d="M${cx-26} ${my} Q${cx} ${my+22} ${cx+26} ${my}" fill="none" stroke="#3d2b1f" stroke-width="4" stroke-linecap="round"/>`,
+  `<path d="M${cx-28} ${my} Q${cx} ${my+20} ${cx+28} ${my}" fill="none" stroke="#3d2b1f" stroke-width="4" stroke-linecap="round"/><path d="M${cx-16} ${my+7} L${cx-11} ${my+20} L${cx-6} ${my+9}Z M${cx+6} ${my+9} L${cx+11} ${my+20} L${cx+16} ${my+7}Z" fill="#fff" stroke="#3d2b1f" stroke-width="2" stroke-linejoin="round"/>`,
+  `<path d="M${cx-32} ${my-4} Q${cx} ${my-8} ${cx+32} ${my-4} Q${cx+28} ${my+30} ${cx} ${my+30} Q${cx-28} ${my+30} ${cx-32} ${my-4}Z" fill="#5a1a2a" ${S}/><path d="M${cx-28} ${my-4} H${cx+28} V${my+4} H${cx-28}Z" fill="#fff"/><path d="M${cx-14} ${my-4} V${my+4} M${cx} ${my-4} V${my+4} M${cx+14} ${my-4} V${my+4}" stroke="#3d2b1f" stroke-width="2"/><ellipse cx="${cx}" cy="${my+22}" rx="12" ry="6" fill="#ff6b8a"/>`,
+  `<path d="M${cx-26} ${my} Q${cx} ${my+18} ${cx+26} ${my}" fill="none" stroke="#3d2b1f" stroke-width="4" stroke-linecap="round"/><path d="M${cx-2} ${my+8} Q${cx-4} ${my+30} ${cx+8} ${my+28} Q${cx+16} ${my+24} ${cx+14} ${my+6}Z" fill="#ff6b8a" ${S}/>`,
+  `<path d="M${cx-24} ${my+10} Q${cx} ${my-8} ${cx+24} ${my+10}" fill="none" stroke="#3d2b1f" stroke-width="4" stroke-linecap="round"/>`][M.mouth]);
+ $('mpic').innerHTML=`<svg viewBox="0 0 260 260" role="img" aria-label="Preview of your monster">${p.join('')}</svg>`;
+ $('mTopColBox').hidden=!M.top;
+}
+swatchRow($('mBody'),MBODY,()=>M.body,v=>M.body=v,'Body',monsterDraw);
+chipRow($('mShape'),MSH.map(x=>x.n),i=>M.shape===i,i=>M.shape=i,monsterDraw);
+chipRow($('mEyes'),['1 eye','2 eyes','3 eyes','Lots of eyes'],i=>M.eyes===i+1,i=>M.eyes=i+1,monsterDraw);
+swatchRow($('mEyeCol'),UEYEC,()=>M.eyeC,v=>M.eyeC=v,'Eye',monsterDraw);
+chipRow($('mMouth'),['Smile','Fangs','Big teeth','Tongue out','Grumpy'],i=>M.mouth===i,i=>M.mouth=i,monsterDraw);
+chipRow($('mTop'),['Nothing','Horns','Antennae','Spikes','Hair tuft'],i=>M.top===i,i=>M.top=i,monsterDraw);
+swatchRow($('mTopCol'),DSPIKE,()=>M.topC,v=>M.topC=v,'On top',monsterDraw);
+chipRow($('mPat'),['None','Spots','Stripes'],i=>M.pat===i,i=>M.pat=i,monsterDraw);
+monsterDraw();
+
+/* ---------- phoenix ---------- */
+const P={body:'#e63946',tip:'#ffd23f',wings:0,tail:0,crest:0,eye:1,eyeC:'#ff8c1a',glow:0};
+const PCOL=['#e63946','#ff8c1a','#ffd23f','#ff4f8b','#9b5de5','#3a86ff','#2ec4b6','#7bd389','#ffffff','#2b2b2b','#c77dff','#6ec6ff'];
+const PWING=[
+ 'M156 122 Q122 40 72 18 Q96 48 92 60 Q70 48 50 50 Q80 68 84 80 Q62 76 50 84 Q84 96 98 108 Q86 110 80 120 Q116 124 140 138Z',
+ 'M156 126 Q110 88 38 92 Q66 104 62 112 Q42 114 30 124 Q60 128 64 136 Q48 142 42 152 Q90 150 140 146Z',
+ 'M170 120 Q128 116 98 150 Q88 168 94 180 Q126 162 162 146Z'];
+const PTAIL=[
+ 'M122 152 Q72 170 40 230 Q74 196 86 200 Q70 226 66 252 Q96 212 108 206 Q104 232 114 252 Q122 206 136 162Z',
+ '',
+ ''];
+function phoenixDraw(){
+ const b=P.body,t=P.tip,p=[];
+ const bg=bgFor(b);
+ p.push(`<defs><linearGradient id="pgW" x1="1" y1="1" x2="0" y2="0"><stop offset=".15" stop-color="${b}"/><stop offset="1" stop-color="${t}"/></linearGradient>
+  <linearGradient id="pgT" x1="1" y1="0" x2="0" y2="1"><stop offset=".1" stop-color="${b}"/><stop offset="1" stop-color="${t}"/></linearGradient>
+  <radialGradient id="pgG"><stop offset="0" stop-color="${t}" stop-opacity=".75"/><stop offset=".6" stop-color="#ff8c1a" stop-opacity=".3"/><stop offset="1" stop-color="#ff8c1a" stop-opacity="0"/></radialGradient></defs>`);
+ if(!PLAIN)p.push(`<rect width="300" height="260" fill="${bg}"/>`);$('ppic').closest('.card').style.background=bg;
+ if(P.glow===2)p.push(`<ellipse cx="150" cy="140" rx="140" ry="120" fill="url(#pgG)"/>`);
+ // branch
+ p.push(`<path d="M60 216 Q160 204 280 214 L280 226 Q160 218 60 228Z" fill="#8b5a2b" ${S}/><path d="M232 212 Q248 196 262 194" fill="none" stroke="#8b5a2b" stroke-width="6" stroke-linecap="round"/><ellipse cx="262" cy="192" rx="9" ry="5" fill="#7bd389" ${S}/>`);
+ // tail
+ if(P.tail===0)p.push(`<path d="${PTAIL[0]}" fill="url(#pgT)" ${S}/>`);
+ if(P.tail===1)p.push([[0,0],[16,6],[-14,4]].map(([dx,dy],k)=>`<path d="M126 158 Q${90+dx} ${190+dy} ${70+dx*2} ${206+dy} Q${46+dx*2} ${222+dy} ${58+dx*2} ${246+dy}" fill="none" stroke="#3d2b1f" stroke-width="13" stroke-linecap="round"/><path d="M126 158 Q${90+dx} ${190+dy} ${70+dx*2} ${206+dy} Q${46+dx*2} ${222+dy} ${58+dx*2} ${246+dy}" fill="none" stroke="${k===1?t:b}" stroke-width="8" stroke-linecap="round"/><ellipse cx="${58+dx*2}" cy="${248+dy}" rx="8" ry="11" fill="${t}" ${S}/>`).join(''));
+ if(P.tail===2)p.push([[26,182],[40,226],[80,250]].map(([x,y])=>`<path d="M126 156 L${x} ${y}" stroke="#3d2b1f" stroke-width="7" stroke-linecap="round"/><path d="M126 156 L${x} ${y}" stroke="${b}" stroke-width="3.5"/><ellipse cx="${x}" cy="${y}" rx="14" ry="18" transform="rotate(${Math.round(Math.atan2(y-156,x-126)*180/Math.PI+90)} ${x} ${y})" fill="url(#pgT)" ${S}/><circle cx="${x}" cy="${y}" r="6" fill="#3a86ff" stroke="#3d2b1f" stroke-width="1.5"/>`).join(''));
+ // far wing
+ if(P.wings<2)p.push(`<path transform="translate(16 -6)" d="${PWING[P.wings]}" fill="${shade(b,-.2)}" ${S}/>`);
+ // legs
+ p.push(`<path d="M146 168 L142 212 M158 168 L160 212" stroke="#ff8c1a" stroke-width="5" stroke-linecap="round"/><path d="M134 214 L142 210 L150 214 M152 214 L160 210 L168 214" fill="none" stroke="#ff8c1a" stroke-width="4" stroke-linecap="round"/>`);
+ // body + neck + head
+ p.push(merge(`<ellipse cx="150" cy="142" rx="42" ry="32" transform="rotate(-20 150 142)" fill="${b}"/>`+cap(170,128,194,98,26,b)+`<circle cx="198" cy="92" r="23" fill="${b}"/>`));
+ p.push(`<ellipse cx="168" cy="152" rx="20" ry="14" transform="rotate(-30 168 152)" fill="${shade(b,.45)}"/>`);
+ // crest
+ const cr=[
+  `<path d="M186 74 Q178 50 190 40 Q188 56 196 62 Q194 40 210 30 Q204 50 208 66 Q216 54 228 54 Q216 64 214 76Z" fill="url(#pgW)" ${S}/>`,
+  [[-14,0],[0,-6],[14,-2]].map(([dx,dy])=>`<path d="M198 72 L${198+dx} ${44+dy}" stroke="#3d2b1f" stroke-width="2.5"/><ellipse cx="${198+dx}" cy="${40+dy}" rx="5" ry="7" fill="${t}" ${S}/>`).join(''),
+  `<path d="M180 80 L184 56 L192 70 L198 48 L204 68 L214 54 L214 78Z" fill="${t}" ${S}/>`,''][P.crest];
+ p.push(cr);
+ // beak + face
+ p.push(`<path d="M218 88 L240 96 L218 104Z" fill="#ffd23f" ${S}/><circle cx="208" cy="102" r="4.5" fill="#ff8fab" opacity=".5"/>`);
+ p.push(`<g transform="translate(-42 12)">${eyeSvg(P.eye,P.eyeC)}</g>`);
+ // near wing
+ p.push(`<path d="${PWING[P.wings]}" fill="url(#pgW)" ${S}/>`);
+ if(P.glow===1)p.push(`<g fill="${t}" stroke="#3d2b1f" stroke-width="1.2">${[[40,40,7],[260,40,6],[250,130,5],[30,150,5],[110,30,5],[220,170,4],[80,200,4]].map(([x,y,r])=>starPath(x,y,r)).join('')}</g>`);
+ $('ppic').innerHTML=`<svg viewBox="0 0 300 260" role="img" aria-label="Preview of your phoenix">${p.join('')}</svg>`;
+ $('pEyeColBox').hidden=!(P.eye===1||P.eye===2);
+}
+swatchRow($('pBody'),PCOL,()=>P.body,v=>P.body=v,'Feather',phoenixDraw);
+swatchRow($('pTip'),PCOL,()=>P.tip,v=>P.tip=v,'Tip',phoenixDraw);
+chipRow($('pWings'),['Wings up','Wings out','Wings folded'],i=>P.wings===i,i=>P.wings=i,phoenixDraw);
+chipRow($('pTail'),['Flame tail','Ribbon tail','Peacock tail'],i=>P.tail===i,i=>P.tail=i,phoenixDraw);
+chipRow($('pCrest'),['Flame crest','Feather crest','Spiky crest','No crest'],i=>P.crest===i,i=>P.crest=i,phoenixDraw);
+chipRow($('pEyes'),UEYES,i=>P.eye===i,i=>P.eye=i,phoenixDraw);
+swatchRow($('pEyeCol'),UEYEC,()=>P.eyeC,v=>P.eyeC=v,'Eye',phoenixDraw);
+chipRow($('pGlow'),['No glow','Sparkles','Fire glow'],i=>P.glow===i,i=>P.glow=i,phoenixDraw);
+phoenixDraw();
+
+/* ---------- panda ---------- */
+const PA={fur:'#ffffff',patch:'#2b2b2b',eye:1,eyeC:'#5b3a1e',mouth:0,head:0,hold:1,xc:'#ff4f8b'};
+const PAFUR=['#ffffff','#fde2ea','#e3d5f7','#d2f2e2','#cfe8ff','#fff3b0','#f4d58d','#cfcfcf'];
+const PAPATCH=['#2b2b2b','#5b3a1e','#9b5de5','#3a86ff','#e63946','#ff4f8b','#2a9d8f','#9aa0a6'];
+function paEye(x,y){
+ const w='#ffffff';
+ switch(PA.eye){
+  case 0:return `<path d="M${x-7} ${y} Q${x} ${y+6} ${x+7} ${y}" fill="none" stroke="${w}" stroke-width="3" stroke-linecap="round"/><path d="M${x-5} ${y+3} l-2 4 M${x} ${y+4} v4 M${x+5} ${y+3} l2 4" stroke="${w}" stroke-width="2" stroke-linecap="round"/>`;
+  case 1:return `<circle cx="${x}" cy="${y}" r="8" fill="#fff"/><circle cx="${x+1}" cy="${y+1}" r="5" fill="${PA.eyeC}"/><circle cx="${x+1}" cy="${y+1}" r="2.5" fill="#111"/><circle cx="${x+3}" cy="${y-2}" r="1.6" fill="#fff"/>`;
+  case 2:return `<circle cx="${x}" cy="${y}" r="10.5" fill="#fff"/><circle cx="${x+1}" cy="${y+1}" r="7.5" fill="${PA.eyeC}"/><circle cx="${x+1}" cy="${y+2}" r="3.5" fill="#111"/><circle cx="${x+4}" cy="${y-3}" r="2.6" fill="#fff"/><circle cx="${x-2}" cy="${y+4}" r="1.4" fill="#fff"/>`;
+  case 3:return `<path d="M${x-7} ${y+3} Q${x} ${y-6} ${x+7} ${y+3}" fill="none" stroke="${w}" stroke-width="3.5" stroke-linecap="round"/>`;
+ }return '';
+}
+function pandaDraw(){
+ const f=PA.fur,k=PA.patch,x=PA.xc,p=[];
+ const bg=bgFor(f);
+ if(!PLAIN)p.push(`<rect width="260" height="260" fill="${bg}"/>`);$('papic').closest('.card').style.background=bg;
+ p.push(`<ellipse cx="130" cy="248" rx="88" ry="7" fill="#3d2b1f" opacity=".1"/>`);
+ // balloon string behind
+ if(PA.hold===3)p.push(`<path d="M182 196 Q200 140 206 62" fill="none" stroke="#3d2b1f" stroke-width="2"/><ellipse cx="208" cy="40" rx="22" ry="26" fill="${x}" ${S}/><path d="M204 66 l4 6 l4 -6Z" fill="${x}" ${S}/><ellipse cx="200" cy="30" rx="5" ry="8" fill="#fff" opacity=".45"/>`);
+ // ears
+ p.push(merge(`<circle cx="86" cy="56" r="19" fill="${k}"/><circle cx="174" cy="56" r="19" fill="${k}"/>`));
+ // body + feet
+ p.push(merge(`<ellipse cx="130" cy="182" rx="62" ry="56" fill="${f}"/>`));
+ p.push(merge(`<ellipse cx="92" cy="226" rx="27" ry="20" fill="${k}"/><ellipse cx="168" cy="226" rx="27" ry="20" fill="${k}"/>`));
+ p.push(`<g fill="${shade(f,-.08)}"><ellipse cx="92" cy="228" rx="12" ry="9"/><ellipse cx="168" cy="228" rx="12" ry="9"/><circle cx="80" cy="216" r="4"/><circle cx="92" cy="212" r="4"/><circle cx="104" cy="216" r="4"/><circle cx="156" cy="216" r="4"/><circle cx="168" cy="212" r="4"/><circle cx="180" cy="216" r="4"/></g>`);
+ // bamboo behind hand
+ // shoulder band + arms
+ p.push(merge(`<path d="M70 150 Q130 118 190 150 L188 172 Q130 146 72 172Z" fill="${k}"/>`+cap(80,152,78,196,30,k)+cap(180,152,182,196,30,k)));
+ if(PA.hold===1)p.push(`<rect x="176" y="110" width="14" height="118" rx="5" fill="#7bd389" ${S}/><path d="M176 140 h14 M176 170 h14 M176 214 h14" stroke="#3d2b1f" stroke-width="2.5"/><path d="M190 128 Q212 114 222 120 Q208 132 190 134Z M176 156 Q154 146 148 152 Q162 162 176 162Z" fill="#2a9d8f" ${S}/>`);
+ if(PA.hold===2)p.push(`<g transform="translate(0 -20)"><path d="M168 166 L182 210 L196 166Z" fill="#e9c46a" ${S}/><path d="M174 174 l16 12 M172 186 l16 -12" stroke="#c49a3c" stroke-width="2"/><circle cx="182" cy="156" r="17" fill="${x}" ${S}/><circle cx="182" cy="141" r="5" fill="#e63946" ${S}/></g>`);
+ if(PA.hold)p.push(`<circle cx="182" cy="198" r="15" fill="${k}" ${S}/>`);
+ // head
+ p.push(merge(`<circle cx="130" cy="98" r="54" fill="${f}"/>`));
+ p.push(`<g fill="${k}"><ellipse cx="106" cy="98" rx="15" ry="19" transform="rotate(30 106 98)"/><ellipse cx="154" cy="98" rx="15" ry="19" transform="rotate(-30 154 98)"/></g>`);
+ p.push(paEye(108,96)+paEye(152,96));
+ p.push(`<ellipse cx="130" cy="118" rx="9" ry="6.5" fill="${k}"/><circle cx="96" cy="122" r="7" fill="#ff8fab" opacity=".5"/><circle cx="164" cy="122" r="7" fill="#ff8fab" opacity=".5"/>`);
+ p.push([
+  `<path d="M120 128 Q125 134 130 128 Q135 134 140 128" fill="none" stroke="${k}" stroke-width="3" stroke-linecap="round"/>`,
+  `<path d="M116 126 Q130 142 144 126Z" fill="#5a1a2a" stroke="${k}" stroke-width="2.5" stroke-linejoin="round"/><ellipse cx="130" cy="134" rx="6" ry="3" fill="#ff6b8a"/>`,
+  `<path d="M120 128 Q130 134 140 128" fill="none" stroke="${k}" stroke-width="3" stroke-linecap="round"/><path d="M127 131 Q126 142 132 141 Q137 140 135 131Z" fill="#ff6b8a" stroke="${k}" stroke-width="2"/>`,
+  `<circle cx="130" cy="131" r="5" fill="#5a1a2a" stroke="${k}" stroke-width="2.5"/>`][PA.mouth]);
+ // head extras
+ p.push(['',
+  `<path d="M98 50 L78 38 L80 64Z M98 50 L118 38 L116 64Z" fill="${x}" ${S}/><circle cx="98" cy="51" r="6" fill="${x}" ${S}/>`,
+  `<g ${S}>${[0,72,144,216,288].map(a=>`<circle cx="${(100+9*Math.cos(a*Math.PI/180)).toFixed(1)}" cy="${(52+9*Math.sin(a*Math.PI/180)).toFixed(1)}" r="7" fill="${x}"/>`).join('')}</g><circle cx="100" cy="52" r="5" fill="#ffd23f" ${S}/>`,
+  `<path d="M108 50 L130 0 L152 50Z" fill="${x}" ${S}/><path d="M118 28 L142 34 M113 40 L147 46" stroke="#fff" stroke-width="4"/><circle cx="130" cy="2" r="7" fill="#ffd23f" ${S}/>`,
+  `<path d="M104 52 L102 22 L116 38 L130 16 L144 38 L158 22 L156 52Z" fill="${x}" ${S}/><circle cx="130" cy="42" r="4" fill="#e63946"/>`][PA.head]);
+ $('papic').innerHTML=`<svg viewBox="0 0 260 260" role="img" aria-label="Preview of your panda">${p.join('')}</svg>`;
+ $('paEyeColBox').hidden=!(PA.eye===1||PA.eye===2);
+ $('paXColBox').hidden=!(PA.head||PA.hold>=2);
+}
+swatchRow($('paFur'),PAFUR,()=>PA.fur,v=>PA.fur=v,'Fur',pandaDraw);
+swatchRow($('paPatch'),PAPATCH,()=>PA.patch,v=>PA.patch=v,'Patch',pandaDraw);
+chipRow($('paEyes'),UEYES,i=>PA.eye===i,i=>PA.eye=i,pandaDraw);
+swatchRow($('paEyeCol'),UEYEC,()=>PA.eyeC,v=>PA.eyeC=v,'Eye',pandaDraw);
+chipRow($('paMouth'),['Smile','Laughing','Tongue out','Surprised'],i=>PA.mouth===i,i=>PA.mouth=i,pandaDraw);
+chipRow($('paHead'),['Nothing','Bow','Flower','Party hat','Crown'],i=>PA.head===i,i=>PA.head=i,pandaDraw);
+chipRow($('paHold'),['Nothing','Bamboo','Ice cream','Balloon'],i=>PA.hold===i,i=>PA.hold=i,pandaDraw);
+swatchRow($('paXCol'),UMANE,()=>PA.xc,v=>PA.xc=v,'Extras',pandaDraw);
+pandaDraw();
+
+/* ---------- other animals (built like the panda) ---------- */
+const AFUR=['#f4a261','#c8a27a','#8b5a2b','#ff8c1a','#ffffff','#2b2b2b','#9aa0a6','#f4d58d','#ff8fab','#9b5de5','#3a86ff','#7bd389'];
+const ASEC=['#ffffff','#fff3e0','#e9c99a','#ffc2d4','#7a5232','#5b3a1e','#2b2b2b','#c77dff','#6ec6ff','#ffd23f'];
+const AN={
+ cat:{fur:'#f4a261',sec:'#fff3e0'},dog:{fur:'#c8a27a',sec:'#7a5232'},bunny:{fur:'#ffffff',sec:'#ffc2d4'},
+ bear:{fur:'#8b5a2b',sec:'#e9c99a'},fox:{fur:'#ff8c1a',sec:'#ffffff'},horse:{fur:'#c8a27a',sec:'#5b3a1e'},
+ owl:{fur:'#a47148',sec:'#e9c99a'},fish:{fur:'#ff8c1a',sec:'#ffffff'}};
+for(const k in AN)Object.assign(AN[k],{eye:1,eyeC:'#5b3a1e',mouth:0,head:0,hold:0,xc:'#ff4f8b'});
+const LN='#3d2b1f';
+function aEye(x,y,st,ec,sc=1){
+ const g=c=>`<g transform="translate(${x} ${y}) scale(${sc})">${c}</g>`;
+ switch(st){
+  case 0:return g(`<path d="M-7 0 Q0 6 7 0" fill="none" stroke="${LN}" stroke-width="3" stroke-linecap="round"/><path d="M-5 3 l-2 4 M0 4 v4 M5 3 l2 4" stroke="${LN}" stroke-width="2" stroke-linecap="round"/>`);
+  case 1:return g(`<circle r="8" fill="#fff" stroke="${LN}" stroke-width="2"/><circle cx="1" cy="1" r="5" fill="${ec}"/><circle cx="1" cy="1" r="2.5" fill="#111"/><circle cx="3" cy="-2" r="1.6" fill="#fff"/>`);
+  case 2:return g(`<circle r="10.5" fill="#fff" stroke="${LN}" stroke-width="2"/><circle cx="1" cy="1" r="7.5" fill="${ec}"/><circle cx="1" cy="2" r="3.5" fill="#111"/><circle cx="4" cy="-3" r="2.6" fill="#fff"/><circle cx="-2" cy="4" r="1.4" fill="#fff"/>`);
+  case 3:return g(`<path d="M-7 3 Q0 -6 7 3" fill="none" stroke="${LN}" stroke-width="3.5" stroke-linecap="round"/>`);
+ }return '';
+}
+function aMouth(m,c=LN){return [
+  `<path d="M120 128 Q125 134 130 128 Q135 134 140 128" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round"/>`,
+  `<path d="M116 126 Q130 142 144 126Z" fill="#5a1a2a" stroke="${c}" stroke-width="2.5" stroke-linejoin="round"/><ellipse cx="130" cy="134" rx="6" ry="3" fill="#ff6b8a"/>`,
+  `<path d="M120 128 Q130 134 140 128" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round"/><path d="M127 131 Q126 142 132 141 Q137 140 135 131Z" fill="#ff6b8a" stroke="${c}" stroke-width="2"/>`,
+  `<circle cx="130" cy="131" r="5" fill="#5a1a2a" stroke="${c}" stroke-width="2.5"/>`][m]}
+function aHeadItem(h,x){return ['',
+  `<path d="M98 50 L78 38 L80 64Z M98 50 L118 38 L116 64Z" fill="${x}" ${S}/><circle cx="98" cy="51" r="6" fill="${x}" ${S}/>`,
+  `<g ${S}>${[0,72,144,216,288].map(a=>`<circle cx="${(100+9*Math.cos(a*Math.PI/180)).toFixed(1)}" cy="${(52+9*Math.sin(a*Math.PI/180)).toFixed(1)}" r="7" fill="${x}"/>`).join('')}</g><circle cx="100" cy="52" r="5" fill="#ffd23f" ${S}/>`,
+  `<path d="M108 50 L130 0 L152 50Z" fill="${x}" ${S}/><path d="M118 28 L142 34 M113 40 L147 46" stroke="#fff" stroke-width="4"/><circle cx="130" cy="2" r="7" fill="#ffd23f" ${S}/>`,
+  `<path d="M104 52 L102 22 L116 38 L130 16 L144 38 L158 22 L156 52Z" fill="${x}" ${S}/><circle cx="130" cy="42" r="4" fill="#e63946"/>`][h]}
+function aHeld(a,pawC){const x=a.xc,o=[];
+ if(a.hold===1)o.push(`<rect x="176" y="110" width="14" height="118" rx="5" fill="#7bd389" ${S}/><path d="M176 140 h14 M176 170 h14 M176 214 h14" stroke="#3d2b1f" stroke-width="2.5"/><path d="M190 128 Q212 114 222 120 Q208 132 190 134Z M176 156 Q154 146 148 152 Q162 162 176 162Z" fill="#2a9d8f" ${S}/>`);
+ if(a.hold===2)o.push(`<g transform="translate(0 -20)"><path d="M168 166 L182 210 L196 166Z" fill="#e9c46a" ${S}/><path d="M174 174 l16 12 M172 186 l16 -12" stroke="#c49a3c" stroke-width="2"/><circle cx="182" cy="156" r="17" fill="${x}" ${S}/><circle cx="182" cy="141" r="5" fill="#e63946" ${S}/></g>`);
+ if(a.hold===4)o.push(`<rect x="160" y="168" width="44" height="34" rx="4" fill="${x}" ${S}/><path d="M182 168 v34 M160 185 h44" stroke="#ffd23f" stroke-width="5"/><path d="M182 168 Q170 154 164 162 Q172 170 182 168 Q194 154 200 162 Q192 170 182 168Z" fill="#ffd23f" ${S}/>`);
+ if(a.hold)o.push(`<circle cx="182" cy="198" r="15" fill="${pawC}" ${S}/>`);
+ return o.join('')}
+function aBalloon(a){return a.hold===3?`<path d="M182 196 Q200 140 206 62" fill="none" stroke="#3d2b1f" stroke-width="2"/><ellipse cx="208" cy="40" rx="22" ry="26" fill="${a.xc}" ${S}/><path d="M204 66 l4 6 l4 -6Z" fill="${a.xc}" ${S}/><ellipse cx="200" cy="30" rx="5" ry="8" fill="#fff" opacity=".45"/>`:''}
+const mir=d=>d.replace(/(-?\d+(?:\.\d+)?) (-?\d+(?:\.\d+)?)/g,(m,x,y)=>`${260-x} ${y}`);
+function sitterDraw(t){
+ const a=AN[t],f=a.fur,c=a.sec,p=[],dk=shade(f,-.3),lt=shade(f,.4),pink='#ffc2d4';
+ // tail
+ const tails={
+  cat:`<path d="M180 222 Q232 214 222 164 Q218 140 234 128" fill="none" stroke="${LN}" stroke-width="20" stroke-linecap="round"/><path d="M180 222 Q232 214 222 164 Q218 140 234 128" fill="none" stroke="${f}" stroke-width="14" stroke-linecap="round"/>`,
+  dog:`<path d="M184 212 Q216 198 224 166" fill="none" stroke="${LN}" stroke-width="20" stroke-linecap="round"/><path d="M184 212 Q216 198 224 166" fill="none" stroke="${f}" stroke-width="14" stroke-linecap="round"/>`,
+  bunny:`<circle cx="190" cy="220" r="16" fill="${lt}" ${S}/>`,
+  bear:'',
+  fox:`<path d="M182 228 Q246 232 238 166 Q232 138 208 148 Q224 182 194 208Z" fill="${f}" ${S}/><path d="M238 166 Q232 138 208 148 Q214 160 222 166 Q232 170 238 166Z" fill="${c}" ${S}/>`,
+  horse:`<path d="M184 214 Q228 216 222 252 Q240 224 228 196 Q214 190 190 200Z" fill="${c}" ${S}/>`};
+ p.push(tails[t]);
+ p.push(aBalloon(a));
+ // ears behind head
+ const ears={
+  cat:`<path d="M82 74 L80 26 L118 50Z" fill="${f}"/><path d="M178 74 L180 26 L142 50Z" fill="${f}"/>`,
+  bunny:`<ellipse cx="106" cy="42" rx="15" ry="38" transform="rotate(-10 106 42)" fill="${f}"/><ellipse cx="154" cy="42" rx="15" ry="38" transform="rotate(10 154 42)" fill="${f}"/>`,
+  bear:`<circle cx="86" cy="56" r="19" fill="${f}"/><circle cx="174" cy="56" r="19" fill="${f}"/>`,
+  fox:`<path d="M80 78 L74 18 L120 50Z" fill="${f}"/><path d="M180 78 L186 18 L140 50Z" fill="${f}"/>`,
+  horse:`<ellipse cx="100" cy="44" rx="11" ry="24" transform="rotate(-22 100 44)" fill="${f}"/><ellipse cx="160" cy="44" rx="11" ry="24" transform="rotate(22 160 44)" fill="${f}"/>`,
+  dog:''};
+ if(ears[t])p.push(merge(ears[t]));
+ const inner={
+  cat:`<path d="M88 64 L87 38 L108 52Z M172 64 L173 38 L152 52Z" fill="${pink}"/>`,
+  bunny:`<ellipse cx="106" cy="42" rx="7" ry="27" transform="rotate(-10 106 42)" fill="${c}"/><ellipse cx="154" cy="42" rx="7" ry="27" transform="rotate(10 154 42)" fill="${c}"/>`,
+  bear:`<circle cx="86" cy="56" r="9" fill="${c}"/><circle cx="174" cy="56" r="9" fill="${c}"/>`,
+  fox:`<path d="M86 66 L82 32 L108 52Z M174 66 L178 32 L152 52Z" fill="${dk}"/>`,
+  horse:`<ellipse cx="101" cy="46" rx="5" ry="14" transform="rotate(-22 101 46)" fill="${dk}"/><ellipse cx="159" cy="46" rx="5" ry="14" transform="rotate(22 159 46)" fill="${dk}"/>`,dog:''};
+ p.push(inner[t]);
+ // body
+ const belly={cat:c,dog:lt,bunny:lt,bear:c,fox:c,horse:lt}[t];
+ p.push(merge(`<ellipse cx="130" cy="182" rx="62" ry="56" fill="${f}"/>`));
+ p.push(`<ellipse cx="130" cy="194" rx="36" ry="34" fill="${belly}"/>`);
+ // feet
+ const footC=t==='horse'?c:f;
+ p.push(merge(`<ellipse cx="92" cy="226" rx="27" ry="20" fill="${footC}"/><ellipse cx="168" cy="226" rx="27" ry="20" fill="${footC}"/>`));
+ if(t!=='horse')p.push(`<g fill="${shade(f,-.12)}"><ellipse cx="92" cy="228" rx="12" ry="9"/><ellipse cx="168" cy="228" rx="12" ry="9"/><circle cx="80" cy="216" r="4"/><circle cx="92" cy="212" r="4"/><circle cx="104" cy="216" r="4"/><circle cx="156" cy="216" r="4"/><circle cx="168" cy="212" r="4"/><circle cx="180" cy="216" r="4"/></g>`);
+ // arms + held
+ p.push(merge(cap(82,150,80,196,26,f)+cap(178,150,182,196,26,f)));
+ p.push(aHeld(a,t==='horse'?c:f));
+ // head
+ p.push(merge(`<circle cx="130" cy="98" r="54" fill="${f}"/>`));
+ const face={
+  cat:`<path d="M112 50 v12 M130 46 v14 M148 50 v12" stroke="${dk}" stroke-width="5" stroke-linecap="round"/><ellipse cx="130" cy="124" rx="24" ry="15" fill="${c}"/><path d="M124 114 L136 114 L130 121Z" fill="#ff6b8a" stroke="${LN}" stroke-width="1.5" stroke-linejoin="round"/><path d="M98 118 L70 112 M98 124 L70 128 M162 118 L190 112 M162 124 L190 128" stroke="${LN}" stroke-width="2" stroke-linecap="round"/>`,
+  dog:`<ellipse cx="152" cy="92" rx="16" ry="14" fill="${c}"/><ellipse cx="130" cy="126" rx="26" ry="17" fill="${lt}"/><ellipse cx="130" cy="116" rx="11" ry="8" fill="#2b2b2b"/><ellipse cx="127" cy="113" rx="3" ry="2" fill="#fff" opacity=".6"/>`,
+  bunny:`<ellipse cx="130" cy="124" rx="20" ry="13" fill="${lt}"/><path d="M125 114 Q130 120 135 114Z" fill="#ff6b8a" stroke="${LN}" stroke-width="1.5"/><path d="M100 118 L78 114 M100 124 L78 128 M160 118 L182 114 M160 124 L182 128" stroke="${LN}" stroke-width="1.5" stroke-linecap="round"/>`,
+  bear:`<ellipse cx="130" cy="124" rx="26" ry="18" fill="${c}"/><ellipse cx="130" cy="115" rx="10" ry="7" fill="#2b2b2b"/>`,
+  fox:`<path d="M80 104 Q96 146 130 150 Q164 146 180 104 Q158 124 130 120 Q102 124 80 104Z" fill="${c}"/><ellipse cx="130" cy="118" rx="8" ry="6" fill="#2b2b2b"/>`,
+  horse:`<ellipse cx="130" cy="128" rx="30" ry="20" fill="${lt}"/><ellipse cx="120" cy="124" rx="3" ry="4" fill="${LN}"/><ellipse cx="140" cy="124" rx="3" ry="4" fill="${LN}"/><path d="M102 54 Q114 34 126 50 Q132 32 142 48 Q154 34 160 54 Q150 66 130 62 Q112 66 102 54Z" fill="${c}" ${S}/>`};
+ p.push(face[t]);
+ if(t==='dog')p.push(merge(`<ellipse cx="80" cy="100" rx="17" ry="34" transform="rotate(14 80 100)" fill="${c}"/><ellipse cx="180" cy="100" rx="17" ry="34" transform="rotate(-14 180 100)" fill="${c}"/>`));
+ p.push(aEye(110,94,a.eye,a.eyeC)+aEye(150,94,a.eye,a.eyeC));
+ p.push(`<circle cx="94" cy="118" r="7" fill="#ff8fab" opacity=".45"/><circle cx="166" cy="118" r="7" fill="#ff8fab" opacity=".45"/>`);
+ p.push(`<g transform="translate(0 ${t==='horse'?8:2})">${aMouth(a.mouth)}</g>`);
+ p.push(`<g transform="translate(0 ${t==='bunny'?6:0})">${aHeadItem(a.head,a.xc)}</g>`);
+ return p.join('');
+}
+function owlDraw(){
+ const a=AN.owl,f=a.fur,c=a.sec,p=[],dk=shade(f,-.2);
+ p.push(aBalloon(a));
+ p.push(merge(`<path d="M92 56 L80 18 L114 46Z" fill="${f}"/><path d="M168 56 L180 18 L146 46Z" fill="${f}"/><path d="M130 40 C186 40 198 120 194 170 C190 220 160 238 130 238 C100 238 70 220 66 170 C62 120 74 40 130 40Z" fill="${f}"/>`));
+ p.push(`<ellipse cx="130" cy="180" rx="40" ry="44" fill="${c}"/><g fill="none" stroke="${dk}" stroke-width="2.5" stroke-linecap="round">${[[114,160],[146,160],[130,176],[114,192],[146,192],[130,208]].map(([x,y])=>`<path d="M${x-6} ${y} L${x} ${y+6} L${x+6} ${y}"/>`).join('')}</g>`);
+ p.push(merge(`<path d="M72 118 Q42 168 72 216 Q90 190 92 148Z" fill="${dk}"/><path d="M188 118 Q218 168 188 216 Q170 190 168 148Z" fill="${dk}"/>`));
+ p.push(`<circle cx="108" cy="92" r="30" fill="${c}"/><circle cx="152" cy="92" r="30" fill="${c}"/>`);
+ p.push(aEye(108,92,a.eye,a.eyeC,1.7)+aEye(152,92,a.eye,a.eyeC,1.7));
+ p.push(`<path d="M121 108 L139 108 L130 126Z" fill="#ff8c1a" ${S}/>`);
+ p.push(`<g fill="#ff8c1a" ${S}><path d="M100 234 l-8 10 h8 l2 -6 l2 6 h8 l-6 -10Z"/><path d="M160 234 l-8 10 h8 l2 -6 l2 6 h8 l-6 -10Z"/></g>`);
+ p.push(aHeld(a,dk));
+ p.push(`<g transform="translate(0 -6)">${aHeadItem(a.head,a.xc)}</g>`);
+ return p.join('');
+}
+function fishDraw(){
+ const a=AN.fish,f=a.fur,c=a.sec,p=[];
+ p.push(`<path d="M120 96 Q134 56 172 94Z" fill="${c}" ${S}/><path d="M120 186 Q134 214 156 186Z" fill="${c}" ${S}/>`);
+ p.push(`<path d="M62 140 L16 94 Q28 140 16 186Z" fill="${c}" ${S}/>`);
+ p.push(`<ellipse cx="132" cy="140" rx="80" ry="54" fill="${f}" ${S}/>`);
+ p.push(`<clipPath id="fclip"><ellipse cx="132" cy="140" rx="80" ry="54"/></clipPath><g clip-path="url(#fclip)" fill="none" stroke="${c}" stroke-width="12"><path d="M106 80 Q92 140 106 200"/><path d="M140 80 Q126 140 140 200"/></g><ellipse cx="132" cy="140" rx="80" ry="54" fill="none" ${S}/>`);
+ p.push(`<path d="M150 150 Q140 166 118 164 Q136 156 150 150Z" fill="${c}" ${S}/>`);
+ p.push(aEye(178,126,a.eye,a.eyeC,1.2));
+ p.push(`<circle cx="188" cy="152" r="6" fill="#ff8fab" opacity=".5"/>`);
+ p.push(`<g transform="translate(200 150) scale(.65) translate(-130 -130)">${aMouth(a.mouth)}</g>`);
+ p.push(`<g fill="#cfe8ff" fill-opacity=".6" stroke="#6ec6ff" stroke-width="2"><circle cx="232" cy="112" r="6"/><circle cx="240" cy="88" r="9"/><circle cx="230" cy="60" r="5"/></g>`);
+ p.push(`<g transform="translate(22 38)">${aHeadItem(a.head,a.xc)}</g>`);
+ return p.join('');
+}
+function animalDraw(t){
+ const a=AN[t],bg=bgFor(a.fur);
+ const body=t==='owl'?owlDraw():t==='fish'?fishDraw():sitterDraw(t);
+ const pic=$(t+'-pic');pic.closest('.card').style.background=bg;
+ pic.innerHTML=`<svg viewBox="0 0 260 260" role="img" aria-label="Preview of your ${t}">${PLAIN?'':`<rect width="260" height="260" fill="${bg}"/>`}<ellipse cx="130" cy="248" rx="88" ry="7" fill="#3d2b1f" opacity=".1"/>${body}</svg>`;
+ $(t+'-eyecolbox').hidden=!(a.eye===1||a.eye===2);
+ $(t+'-xcolbox').hidden=!(a.head||a.hold>=2);
+}
+for(const t in AN){const a=AN[t],re=()=>animalDraw(t);
+ swatchRow($(t+'-fur'),AFUR,()=>a.fur,v=>a.fur=v,'Main',re);
+ swatchRow($(t+'-sec'),ASEC,()=>a.sec,v=>a.sec=v,'Second',re);
+ chipRow($(t+'-eyes'),UEYES,i=>a.eye===i,i=>a.eye=i,re);
+ swatchRow($(t+'-eyecol'),UEYEC,()=>a.eyeC,v=>a.eyeC=v,'Eye',re);
+ chipRow($(t+'-mouth'),['Smile','Laughing','Tongue out','Surprised'],i=>a.mouth===i,i=>a.mouth=i,re);
+ chipRow($(t+'-head'),['Nothing','Bow','Flower','Party hat','Crown'],i=>a.head===i,i=>a.head=i,re);
+ chipRow($(t+'-hold'),['Nothing','Bamboo','Ice cream','Balloon','Present'],i=>a.hold===i,i=>a.hold=i,re);
+ swatchRow($(t+'-xcol'),UMANE,()=>a.xc,v=>a.xc=v,'Extras',re);
+ re();}
+
+/* ---------- saving characters ---------- */
+const store={get(k,d){try{const v=localStorage.getItem('cc_'+k);return v?JSON.parse(v):d}catch(e){return d}},
+ set(k,v){try{localStorage.setItem('cc_'+k,JSON.stringify(v));return true}catch(e){return false}}};
+let CHARS=store.get('chars',[]);
+const MAKERS=[
+ {main:'human',pic:'hpic',draw:()=>draw(),kind:'Human',name:()=>H.name},
+ {main:'unicorn',pic:'upic',draw:()=>uniDraw(),kind:'Unicorn'},
+ {main:'dragon',pic:'dpic',draw:()=>dragonDraw(),kind:'Dragon'},
+ {main:'monster',pic:'mpic',draw:()=>monsterDraw(),kind:'Monster'},
+ {main:'phoenix',pic:'ppic',draw:()=>phoenixDraw(),kind:'Phoenix'},
+ {main:'panda',pic:'papic',draw:()=>pandaDraw(),kind:'Panda'}]
+ .concat(Object.keys(AN).map(t=>({main:t,pic:t+'-pic',draw:()=>animalDraw(t),kind:t[0].toUpperCase()+t.slice(1)})));
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function uniq(svg,id){return svg.replace(/id="([^"]+)"/g,`id="$1-${id}"`).replace(/url\(#([^)]+)\)/g,`url(#$1-${id})`)}
+MAKERS.forEach(m=>{
+ const pic=$(m.pic),bar=document.createElement('div');bar.className='savebar';
+ bar.innerHTML=`${m.name?'':`<input type="text" maxlength="30" placeholder="Name your ${m.kind.toLowerCase()}" aria-label="Character name">`}<button class="savebtn" type="button">Save character</button><p class="savemsg" role="status"></p>`;
+ pic.after(bar);
+ bar.querySelector('.savebtn').addEventListener('click',()=>{
+  const inp=bar.querySelector('input'),nm=(m.name?m.name():inp.value.trim())||('My '+m.kind.toLowerCase());
+  PLAIN=true;m.draw();const raw=pic.innerHTML;PLAIN=false;m.draw();
+  const id='c'+Date.now().toString(36);
+  CHARS.push({id,kind:m.kind,name:nm,svg:uniq(raw,id)});
+  const ok=store.set('chars',CHARS);
+  bar.querySelector('.savemsg').textContent=ok?`Saved "${nm}"! You can use it in your story now.`:'Saving isn’t working in this browser, sorry.';
+ });
+});
+function renderSaved(){
+ const g=$('savedGrid');$('savedEmpty').hidden=CHARS.length>0;
+ g.innerHTML=CHARS.map(c=>`<div class="savedc"><div class="pv">${c.svg}</div><b>${esc(c.name)}</b><button type="button" data-id="${c.id}">Delete</button></div>`).join('');
+}
+$('savedGrid').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(!b.classList.contains('sure')){b.classList.add('sure');b.textContent='Tap again to delete';return}
+ CHARS=CHARS.filter(c=>c.id!==b.dataset.id);store.set('chars',CHARS);renderSaved()});
+
+/* ---------- backgrounds and items ---------- */
+const BGS=[
+ ['Plain',''],
+ ['Sunny day','<rect width="400" height="300" fill="#bfe6ff"/><circle cx="340" cy="56" r="30" fill="#ffd23f"/><g fill="#fff"><ellipse cx="90" cy="60" rx="42" ry="18"/><ellipse cx="120" cy="50" rx="30" ry="18"/><ellipse cx="240" cy="90" rx="36" ry="14"/></g><rect y="220" width="400" height="80" fill="#8fd16a"/>'],
+ ['Park','<rect width="400" height="300" fill="#cdeeff"/><rect y="210" width="400" height="90" fill="#7bc45a"/><path d="M160 300 Q200 240 260 210 L290 210 Q240 250 230 300Z" fill="#e8d3a6"/><rect x="58" y="130" width="22" height="100" fill="#8b5a2b"/><g fill="#3f9a4a"><circle cx="70" cy="110" r="42"/><circle cx="40" cy="140" r="30"/><circle cx="100" cy="140" r="30"/></g><circle cx="340" cy="50" r="26" fill="#ffd23f"/>'],
+ ['Beach','<rect width="400" height="300" fill="#bfe6ff"/><circle cx="320" cy="60" r="32" fill="#ffd23f"/><rect y="150" width="400" height="70" fill="#4fc3f7"/><path d="M0 160 Q50 150 100 160 T200 160 T300 160 T400 160" fill="none" stroke="#fff" stroke-width="4"/><rect y="215" width="400" height="85" fill="#f6dd9a"/>'],
+ ['Space','<rect width="400" height="300" fill="#1b1640"/><g fill="#fff">'+[[30,40],[90,120],[150,30],[210,200],[260,80],[330,150],[370,40],[60,250],[300,260],[180,110],[120,220],[350,220]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2"/>`).join('')+'</g><circle cx="310" cy="90" r="36" fill="#ff8fab"/><ellipse cx="310" cy="90" rx="58" ry="12" fill="none" stroke="#ffd23f" stroke-width="5"/><circle cx="70" cy="80" r="14" fill="#9b5de5"/>'],
+ ['Night','<rect width="400" height="300" fill="#233a6b"/><circle cx="320" cy="60" r="28" fill="#fff6c9"/><circle cx="332" cy="52" r="26" fill="#233a6b"/><g fill="#fff">'+[[40,40],[120,70],[200,30],[250,100],[80,130],[370,120]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.2"/>`).join('')+'</g><path d="M0 230 Q100 190 200 230 T400 220 V300 H0Z" fill="#1a2b4f"/>'],
+ ['Bedroom','<rect width="400" height="300" fill="#f9d9e6"/><rect y="220" width="400" height="80" fill="#c99a6e"/><rect x="260" y="40" width="100" height="90" fill="#bfe6ff" stroke="#fff" stroke-width="8"/><path d="M310 40 V130 M260 85 H360" stroke="#fff" stroke-width="6"/><ellipse cx="200" cy="262" rx="110" ry="20" fill="#9b5de5" opacity=".5"/>'],
+ ['Kitchen','<rect width="400" height="300" fill="#fff3c4"/><g stroke="#f0dc96" stroke-width="2">'+[40,80,120,160].map(y=>`<path d="M0 ${y} H400"/>`).join('')+'</g><rect y="190" width="400" height="110" fill="#b98a5e"/><rect y="180" width="400" height="14" fill="#e8d3a6"/><rect x="30" y="30" width="120" height="70" fill="#d9b48a" stroke="#b98a5e" stroke-width="4"/>'],
+ ['Underwater','<rect width="400" height="300" fill="#5ec4e8"/><rect y="250" width="400" height="50" fill="#f6dd9a"/><g fill="none" stroke="#2a9d8f" stroke-width="8" stroke-linecap="round"><path d="M60 300 Q40 260 60 220 Q80 190 60 160"/><path d="M340 300 Q360 260 340 230 Q320 200 340 170"/></g><g fill="#cfe8ff" fill-opacity=".6" stroke="#fff" stroke-width="2"><circle cx="200" cy="80" r="8"/><circle cx="215" cy="50" r="5"/><circle cx="120" cy="110" r="6"/><circle cx="290" cy="120" r="7"/></g>'],
+ ['Castle','<rect width="400" height="300" fill="#d7c4f0"/><rect y="240" width="400" height="60" fill="#7bc45a"/><g fill="#b8b8c8" stroke="#8a8aa0" stroke-width="3"><rect x="120" y="110" width="160" height="130"/><rect x="90" y="70" width="50" height="170"/><rect x="260" y="70" width="50" height="170"/></g><path d="M90 70 L115 30 L140 70Z M260 70 L285 30 L310 70Z" fill="#ff4f8b"/><path d="M180 240 V190 Q200 170 220 190 V240Z" fill="#8b5a2b"/>'],
+ ['Snow','<rect width="400" height="300" fill="#dbeefe"/><path d="M0 220 Q100 190 200 215 T400 205 V300 H0Z" fill="#fff"/><path d="M300 210 L330 130 L360 210Z" fill="#2a9d8f"/><path d="M308 175 L330 130 L352 175Z" fill="#fff" opacity=".7"/><g fill="#fff">'+[[40,40],[110,90],[190,50],[250,120],[80,160],[370,70],[160,150]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4"/>`).join('')+'</g>'],
+ ['City','<rect width="400" height="300" fill="#ffd8b0"/><g fill="#7a6c8f">'+[[0,120,70],[70,80,60],[130,140,80],[210,60,70],[280,110,60],[340,90,60]].map(([x,y,w])=>`<rect x="${x}" y="${y}" width="${w}" height="${300-y}"/>`).join('')+'</g><g fill="#ffe9a8">'+[[15,140],[40,170],[85,100],[100,140],[150,160],[180,190],[225,80],[250,120],[295,130],[355,110],[365,150]].map(([x,y])=>`<rect x="${x}" y="${y}" width="12" height="14"/>`).join('')+'</g><rect y="260" width="400" height="40" fill="#9aa0a6"/>']];
+const IT=[
+ ['Cake','<rect x="14" y="80" width="72" height="8" rx="4" fill="#cfcfcf" stroke="#3d2b1f" stroke-width="3"/><rect x="22" y="52" width="56" height="30" rx="4" fill="#ff8fab" stroke="#3d2b1f" stroke-width="3"/><rect x="30" y="32" width="40" height="22" rx="4" fill="#fff" stroke="#3d2b1f" stroke-width="3"/><path d="M22 60 Q30 66 38 60 Q46 66 54 60 Q62 66 70 60 Q74 64 78 60" fill="none" stroke="#fff" stroke-width="3"/><g stroke="#3d2b1f" stroke-width="2"><rect x="38" y="18" width="5" height="14" fill="#6ec6ff"/><rect x="56" y="18" width="5" height="14" fill="#ffd23f"/></g><path d="M40 10 Q44 14 40 17 Q37 14 40 10Z M58 10 Q62 14 58 17 Q55 14 58 10Z" fill="#ff8c1a"/>'],
+ ['Chair','<g fill="#b98a5e" stroke="#3d2b1f" stroke-width="3"><rect x="30" y="10" width="8" height="84"/><rect x="66" y="52" width="8" height="42"/><rect x="26" y="50" width="52" height="10" rx="3"/><rect x="30" y="16" width="40" height="8" rx="3"/><rect x="30" y="32" width="40" height="8" rx="3"/></g>'],
+ ['Table','<g fill="#b98a5e" stroke="#3d2b1f" stroke-width="3"><rect x="8" y="34" width="84" height="12" rx="3"/><rect x="16" y="46" width="8" height="46"/><rect x="76" y="46" width="8" height="46"/></g>'],
+ ['Sofa','<g stroke="#3d2b1f" stroke-width="3"><rect x="10" y="30" width="80" height="34" rx="10" fill="#e63946"/><rect x="4" y="46" width="16" height="36" rx="6" fill="#e63946"/><rect x="80" y="46" width="16" height="36" rx="6" fill="#e63946"/><rect x="18" y="56" width="64" height="24" rx="6" fill="#ff6b77"/><rect x="12" y="82" width="6" height="10" fill="#5b3a1e"/><rect x="82" y="82" width="6" height="10" fill="#5b3a1e"/></g>'],
+ ['Bed','<g stroke="#3d2b1f" stroke-width="3"><rect x="6" y="30" width="10" height="62" fill="#b98a5e"/><rect x="84" y="50" width="10" height="42" fill="#b98a5e"/><rect x="14" y="56" width="74" height="20" fill="#fff"/><rect x="18" y="44" width="24" height="14" rx="6" fill="#fff"/><path d="M40 52 H88 V78 H40Z" fill="#6ec6ff"/></g>'],
+ ['Lamp','<g stroke="#3d2b1f" stroke-width="3"><path d="M30 34 L40 8 H60 L70 34Z" fill="#ffd23f"/><rect x="47" y="34" width="6" height="52" fill="#9aa0a6"/><ellipse cx="50" cy="90" rx="18" ry="5" fill="#9aa0a6"/></g>'],
+ ['Tree','<rect x="44" y="56" width="12" height="40" fill="#8b5a2b" stroke="#3d2b1f" stroke-width="3"/><g fill="#3f9a4a" stroke="#3d2b1f" stroke-width="3"><circle cx="50" cy="34" r="26"/></g><g fill="#e63946"><circle cx="40" cy="28" r="4"/><circle cx="60" cy="38" r="4"/><circle cx="52" cy="20" r="4"/></g>'],
+ ['Flowers','<path d="M30 64 H70 L64 94 H36Z" fill="#e07a5f" stroke="#3d2b1f" stroke-width="3"/><path d="M50 64 V30 M50 50 L34 34 M50 50 L66 36" stroke="#2a9d8f" stroke-width="3"/><g stroke="#3d2b1f" stroke-width="2"><circle cx="50" cy="24" r="9" fill="#ff4f8b"/><circle cx="32" cy="30" r="8" fill="#ffd23f"/><circle cx="68" cy="32" r="8" fill="#9b5de5"/></g>'],
+ ['Ball','<circle cx="50" cy="54" r="38" fill="#fff" stroke="#3d2b1f" stroke-width="3"/><path d="M50 16 Q30 54 50 92" fill="none" stroke="#e63946" stroke-width="8"/><path d="M50 16 Q70 54 50 92" fill="none" stroke="#3a86ff" stroke-width="8"/><circle cx="50" cy="54" r="38" fill="none" stroke="#3d2b1f" stroke-width="3"/>'],
+ ['Present','<g stroke="#3d2b1f" stroke-width="3"><rect x="18" y="40" width="64" height="52" fill="#9b5de5"/><rect x="14" y="30" width="72" height="14" fill="#9b5de5"/><rect x="44" y="30" width="12" height="62" fill="#ffd23f"/><path d="M50 30 Q34 8 26 20 Q34 32 50 30 Q66 8 74 20 Q66 32 50 30Z" fill="#ffd23f"/></g>'],
+ ['Balloons','<path d="M30 46 Q44 70 50 96 M50 40 V96 M72 44 Q58 70 50 96" fill="none" stroke="#3d2b1f" stroke-width="2"/><g stroke="#3d2b1f" stroke-width="3"><ellipse cx="30" cy="30" rx="16" ry="19" fill="#e63946"/><ellipse cx="72" cy="28" rx="16" ry="19" fill="#3a86ff"/><ellipse cx="50" cy="22" rx="16" ry="19" fill="#ffd23f"/></g>'],
+ ['Books','<g stroke="#3d2b1f" stroke-width="3"><rect x="14" y="70" width="72" height="16" rx="2" fill="#e63946"/><rect x="20" y="54" width="64" height="16" rx="2" fill="#3a86ff"/><rect x="16" y="38" width="66" height="16" rx="2" fill="#2a9d8f"/></g><path d="M22 78 H78 M26 62 H76 M22 46 H74" stroke="#fff" stroke-width="2"/>']];
+const bgSvg=i=>BGS[i][1]?`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">${BGS[i][1]}</svg>`:'';
+const itSvg=i=>`<svg viewBox="0 0 100 100">${IT[i][1]}</svg>`;
+
+/* ---------- story page ---------- */
+const STL=[
+ {n:'One big box',a:['a']},{n:'Two stacked',a:['a','b']},{n:'Two side by side',a:['a b']},{n:'Three rows',a:['a','b','c']},
+ {n:'Big top, two below',a:['a a','b c']},{n:'Tall left, two right',a:['a b','a c']},{n:'Four boxes',a:['a b','c d']},
+ {n:'Big top, four below',a:['a a','b c','d e']},{n:'Six boxes',a:['a b','c d','e f']},{n:'Three in a row',a:['a b c']},
+ {n:'Wide, two, wide',a:['a a','b c','d d']},{n:'Nine boxes',a:['a b c','d e f','g h i']}];
+const ST=Object.assign({title:'',by:'',lay:4,shape:0,panels:[]},store.get('story',{}));
+ST.sel=null;ST.obj=null;
+const stSave=()=>store.set('story',{title:ST.title,by:ST.by,lay:ST.lay,shape:ST.shape,panels:ST.panels});
+const STAR=['.72','1.414','1'];
+const stAreas=a=>a.map(r=>`'${r}'`).join(' ');
+const stLetters=a=>[...new Set(a.join(' ').split(' '))];
+const stCols=a=>a[0].split(' ').length;
+const panel=i=>ST.panels[i]||(ST.panels[i]={bg:0,objs:[]});
+$('stLays').innerHTML=STL.map((l,i)=>`<button class="lay" type="button" data-i="${i}" title="${l.n}" aria-label="${l.n}" style="grid-template-areas:${stAreas(l.a)};grid-template-columns:repeat(${stCols(l.a)},1fr);grid-template-rows:repeat(${l.a.length},1fr)">${stLetters(l.a).map(x=>`<i style="grid-area:${x}"></i>`).join('')}</button>`).join('');
+$('beBgs').innerHTML=BGS.map((b,i)=>`<button class="thumb bg" type="button" data-i="${i}" title="${b[0]}" aria-label="${b[0]} background">${bgSvg(i)||'<svg viewBox="0 0 40 30"><text x="20" y="19" text-anchor="middle" font-size="9" fill="#888">Plain</text></svg>'}</button>`).join('');
+$('beItems').innerHTML=IT.map((it,i)=>`<button class="thumb" type="button" data-i="${i}" title="${it[0]}" aria-label="Add ${it[0]}">${itSvg(i)}</button>`).join('');
+function objSvg(o){if(o.k==='item')return itSvg(o.ref);const c=CHARS.find(c=>c.id===o.ref);return o.svg||(c?c.svg:'')}
+function storyDraw(){
+ const l=STL[ST.lay],g=$('cgrid'),letters=stLetters(l.a);
+ if(ST.sel!==null&&ST.sel>=letters.length){ST.sel=null;ST.obj=null}
+ g.style.gridTemplateAreas=stAreas(l.a);
+ g.style.gridTemplateColumns=`repeat(${stCols(l.a)},minmax(0,1fr))`;
+ g.style.gridTemplateRows=`repeat(${l.a.length},minmax(0,1fr))`;
+ g.innerHTML=letters.map((x,i)=>{const P=panel(i);
+  return `<div class="cpanel${ST.sel===i?' sel':''}" style="grid-area:${x}" data-i="${i}" tabindex="0" role="button" aria-label="Box ${i+1}"><div class="pbg">${bgSvg(P.bg)}</div>`+
+   P.objs.map((o,k)=>`<div class="obj${ST.sel===i&&ST.obj===k?' on':''}" data-k="${k}" style="left:${o.x}%;top:${o.y}%;width:${o.w}%;transform:translate(-50%,-50%) scaleX(${o.f?-1:1})">${objSvg(o)}</div>`).join('')+
+   (P.objs.length||P.bg?'':`<span>${i+1}</span>`)+`</div>`}).join('');
+ $('cpage').style.setProperty('--ar',STAR[ST.shape]);
+ document.querySelectorAll('#stLays .lay').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===ST.lay));
+ const n=$('ctName'),b=$('ctBy');
+ n.textContent=ST.title||'Your story title';n.classList.toggle('ph',!ST.title);
+ b.textContent=ST.by?'by '+ST.by:'by you';b.classList.toggle('ph',!ST.by);
+ // box editor
+ const be=$('boxEdit');be.hidden=ST.sel===null;
+ if(ST.sel!==null){
+  $('beTitle').textContent='Box '+(ST.sel+1);
+  document.querySelectorAll('#beBgs .thumb').forEach(t=>t.setAttribute('aria-pressed',+t.dataset.i===panel(ST.sel).bg));
+  $('objTools').hidden=ST.obj===null;
+ }
+}
+function stRefreshChars(){
+ $('beChars').innerHTML=CHARS.map(c=>`<button class="thumb" type="button" data-id="${c.id}" title="${esc(c.name)}" aria-label="Add ${esc(c.name)}">${c.svg}</button>`).join('');
+ $('beNoChars').hidden=CHARS.length>0;
+ storyDraw();
+}
+function addObj(o){const P=panel(ST.sel);P.objs.push(o);ST.obj=P.objs.length-1;stSave();storyDraw()}
+$('beBgs').addEventListener('click',e=>{const t=e.target.closest('.thumb');if(!t||ST.sel===null)return;panel(ST.sel).bg=+t.dataset.i;stSave();storyDraw()});
+$('beItems').addEventListener('click',e=>{const t=e.target.closest('.thumb');if(!t||ST.sel===null)return;addObj({k:'item',ref:+t.dataset.i,x:50,y:62,w:30,f:0})});
+$('beChars').addEventListener('click',e=>{const t=e.target.closest('.thumb');if(!t||ST.sel===null)return;const c=CHARS.find(c=>c.id===t.dataset.id);if(c)addObj({k:'char',ref:c.id,svg:c.svg,x:50,y:55,w:42,f:0})});
+$('objTools').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b||ST.sel===null||ST.obj===null)return;
+ const P=panel(ST.sel),o=P.objs[ST.obj];
+ switch(b.dataset.t){
+  case 'big':o.w=Math.min(160,o.w*1.15);break;
+  case 'small':o.w=Math.max(8,o.w/1.15);break;
+  case 'flip':o.f=o.f?0:1;break;
+  case 'front':P.objs.push(P.objs.splice(ST.obj,1)[0]);ST.obj=P.objs.length-1;break;
+  case 'del':P.objs.splice(ST.obj,1);ST.obj=null;break;}
+ stSave();storyDraw()});
+$('beDone').addEventListener('click',()=>{ST.sel=null;ST.obj=null;storyDraw()});
+$('stLays').addEventListener('click',e=>{const b=e.target.closest('.lay');if(b){ST.lay=+b.dataset.i;ST.sel=null;ST.obj=null;stSave();storyDraw()}});
+$('stMix').addEventListener('click',()=>{let n;do{n=Math.floor(Math.random()*STL.length)}while(n===ST.lay);ST.lay=n;ST.sel=null;ST.obj=null;stSave();storyDraw()});
+chipRow($('stShape'),['Tall','Wide','Square'],i=>ST.shape===i,i=>{ST.shape=i;stSave()},storyDraw);
+$('stTitle').value=ST.title;$('stBy').value=ST.by;
+$('stTitle').addEventListener('input',e=>{ST.title=e.target.value.trim();stSave();storyDraw()});
+$('stBy').addEventListener('input',e=>{ST.by=e.target.value.trim();stSave();storyDraw()});
+// picking boxes and dragging things
+let drag=null;
+$('cgrid').addEventListener('pointerdown',e=>{
+ const pEl=e.target.closest('.cpanel');if(!pEl)return;
+ const i=+pEl.dataset.i,oEl=e.target.closest('.obj');
+ if(!oEl){if(ST.sel!==i||ST.obj!==null){ST.sel=i;ST.obj=null;storyDraw()}return}
+ e.preventDefault();
+ const k=+oEl.dataset.k,o=panel(i).objs[k],r=pEl.getBoundingClientRect();
+ if(ST.sel!==i){ST.sel=i;ST.obj=k;storyDraw();return}
+ ST.obj=k;document.querySelectorAll('#cgrid .obj').forEach(el=>el.classList.toggle('on',el===oEl));
+ $('objTools').hidden=false;
+ drag={el:oEl,o,r,sx:e.clientX,sy:e.clientY,ox:o.x,oy:o.y,moved:false};oEl.setPointerCapture(e.pointerId);
+});
+$('cgrid').addEventListener('pointermove',e=>{if(!drag)return;
+ const dx=(e.clientX-drag.sx)/drag.r.width*100,dy=(e.clientY-drag.sy)/drag.r.height*100;
+ if(Math.abs(dx)+Math.abs(dy)>.5)drag.moved=true;
+ drag.o.x=Math.max(-10,Math.min(110,drag.ox+dx));drag.o.y=Math.max(-10,Math.min(110,drag.oy+dy));
+ drag.el.style.left=drag.o.x+'%';drag.el.style.top=drag.o.y+'%'});
+const endDrag=()=>{if(drag){drag=null;stSave()}};
+$('cgrid').addEventListener('pointerup',endDrag);$('cgrid').addEventListener('pointercancel',endDrag);
+$('cgrid').addEventListener('keydown',e=>{const p=e.target.closest('.cpanel');if(p&&(e.key==='Enter'||e.key===' ')){e.preventDefault();ST.sel=+p.dataset.i;ST.obj=null;storyDraw()}});
+function onScreen(c){if(c==='story')stRefreshChars();if(c==='characters')renderSaved()}
+storyDraw();
 if(location.hostname.endsWith('github.io'))$('allp').hidden=false;
 show();
 }
